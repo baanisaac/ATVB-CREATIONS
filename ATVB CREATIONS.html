@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATVB Creations</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f2;--bg2:#eeede8;--surface:#fff;--border:#e0ddd5;--ink:#0f0f0f;--muted:#888;
+  --gold:#D4A017;--gold2:#f0be30;--black:#0f0f0f;--radius:8px;
+  --shadow:0 1px 4px rgba(0,0,0,0.07),0 4px 16px rgba(0,0,0,0.04);
+  --svc:#6d3fc0;--svc-l:rgba(109,63,192,0.1);
+  --exp:#c0392b;--exp-l:rgba(192,57,43,0.08);
+  --con:#1a7a3a;--con-l:rgba(26,122,58,0.08);
+  --crm:#0077b6;--crm-l:rgba(0,119,182,0.08);
+  --cap:#d35400;--cap-l:rgba(211,84,0,0.09);
+}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;font-size:14px;}
+.sidebar{width:235px;min-height:100vh;background:var(--black);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;}
+.logo-block{padding:15px 16px 12px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.logo-icon{width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-icon svg{width:21px;height:21px;fill:#000;}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:2px;color:#fff;text-transform:uppercase;}
+.logo-name span{color:var(--gold);}
+.logo-slogan{font-size:8px;font-family:'IBM Plex Mono',monospace;color:rgba(255,255,255,0.28);margin-top:1px;font-style:italic;}
+.nav-label{font-size:8.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.18);padding:12px 16px 3px;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;font-size:12px;font-weight:500;color:rgba(255,255,255,0.42);transition:all 0.15s;position:relative;}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,0.05);}
+.nav-item.active{color:#fff;}
+.nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);}
+.nav-icon{font-size:12px;width:16px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:var(--gold);color:#000;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:20px;min-width:17px;text-align:center;}
+.sidebar-bottom{margin-top:auto;padding:10px 16px;border-top:1px solid rgba(255,255,255,0.07);flex-shrink:0;}
+.sidebar-bottom-name{font-size:9.5px;font-family:'IBM Plex Mono',monospace;color:rgba(255,255,255,0.22);}
+.sidebar-bottom-loc{font-size:8.5px;color:rgba(255,255,255,0.13);margin-top:2px;}
+
+.main{margin-left:235px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:var(--surface);border-bottom:2px solid var(--gold);padding:0 20px;height:52px;display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:50;}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase;flex:1;}
+.search-wrap{display:flex;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 9px;gap:6px;width:200px;}
+.search-wrap input{background:none;border:none;outline:none;color:var(--ink);font-size:12.5px;font-family:'Barlow',sans-serif;width:100%;}
+.search-wrap input::placeholder{color:var(--muted);}
+
+.btn{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Barlow',sans-serif;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.btn-primary{background:var(--gold);color:#000;}.btn-primary:hover{background:var(--gold2);}
+.btn-ghost{background:transparent;color:#2a2a2a;border:1px solid var(--border);}.btn-ghost:hover{background:var(--bg);}
+.btn-dark{background:var(--black);color:#fff;}.btn-dark:hover{background:#333;}
+.btn-green{background:#1a7a3a;color:#fff;}.btn-green:hover{background:#155e2c;}
+.btn-danger{background:var(--exp-l);color:var(--exp);border:1px solid rgba(192,57,43,0.2);}
+.btn-svc{background:var(--svc-l);color:var(--svc);border:1px solid rgba(109,63,192,0.25);}
+.btn-exp{background:var(--exp-l);color:var(--exp);border:1px solid rgba(192,57,43,0.2);}
+.btn-con{background:var(--con-l);color:var(--con);border:1px solid rgba(26,122,58,0.2);}
+.btn-crm{background:var(--crm-l);color:var(--crm);border:1px solid rgba(0,119,182,0.2);}
+.btn-cap{background:var(--cap-l);color:var(--cap);border:1px solid rgba(211,84,0,0.2);}
+.btn-warn{background:rgba(212,160,23,0.12);color:#8a6300;border:1px solid rgba(212,160,23,0.3);}
+.btn-cancel{background:rgba(127,140,141,0.12);color:#5d6d7e;border:1px solid rgba(127,140,141,0.25);}
+.btn-sm{padding:4px 8px;font-size:11px;}
+
+.content{padding:17px 20px;flex:1;}
+.page{display:none;}.page.active{display:block;}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.stats-row-5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);}
+.stat-card.red::after{background:var(--exp);}.stat-card.green::after{background:var(--con);}.stat-card.cap::after{background:var(--cap);}
+.stat-label{font-size:9.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.stat-value{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;line-height:1;}
+.stat-icon{position:absolute;top:11px;right:11px;font-size:16px;opacity:0.1;}
+.stat-sub{font-size:10px;color:var(--muted);margin-top:3px;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px;}
+.card-header{padding:9px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;background:var(--bg);flex-wrap:wrap;gap:6px;}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;flex:1;}
+
+table{width:100%;border-collapse:collapse;font-size:12px;}
+thead th{padding:7px 11px;text-align:left;font-size:9px;font-family:'IBM Plex Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);background:var(--bg2);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--bg);}
+tbody td{padding:8px 11px;vertical-align:middle;}
+
+.pill{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+.pill-green{background:rgba(26,122,58,0.1);color:#1a7a3a;}
+.pill-yellow{background:rgba(212,160,23,0.12);color:#8a6300;}
+.pill-red{background:var(--exp-l);color:var(--exp);}
+.pill-blue{background:rgba(30,100,220,0.1);color:#1e64dc;}
+.pill-gray{background:var(--bg2);color:var(--muted);}
+.pill-black{background:#0f0f0f;color:#fff;}
+.pill-purple{background:var(--svc-l);color:var(--svc);}
+.pill-orange{background:rgba(211,84,0,0.1);color:#d35400;}
+.pill-cancel{background:rgba(127,140,141,0.15);color:#5d6d7e;}
+.pill-crm{background:var(--crm-l);color:var(--crm);}
+.pill-cap{background:var(--cap-l);color:var(--cap);}
+
+.tabs{display:flex;gap:2px;margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:3px;width:fit-content;}
+.tab{padding:4px 11px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;color:var(--muted);transition:all 0.15s;white-space:nowrap;}
+.tab:hover{color:var(--ink);}
+.tab.active{background:var(--black);color:var(--gold);}
+
+.empty{text-align:center;padding:28px 16px;color:var(--muted);}
+.empty-icon{font-size:24px;margin-bottom:7px;opacity:0.3;}
+.empty p{font-size:12px;}
+
+/* MODALS */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(3px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:12px;width:520px;max-width:95vw;padding:21px;transform:translateY(12px);transition:transform 0.22s cubic-bezier(.34,1.4,.64,1);max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.overlay.open .modal{transform:translateY(0);}
+.modal.exp-modal{border-top-color:var(--exp);}
+.modal.con-modal{border-top-color:var(--con);}
+.modal.crm-modal{border-top-color:var(--crm);}
+.modal.cap-modal{border-top-color:var(--cap);}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;padding-bottom:11px;border-bottom:1px solid var(--border);}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.close-btn{background:var(--bg);border:1px solid var(--border);color:var(--muted);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.form-group{margin-bottom:10px;}
+.form-label{display:block;font-size:9.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:7px 9px;color:var(--ink);font-size:12.5px;font-family:'Barlow',sans-serif;outline:none;transition:border-color 0.15s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);background:#fff;}
+.form-textarea{resize:vertical;min-height:50px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.modal-footer{display:flex;gap:7px;justify-content:flex-end;margin-top:15px;padding-top:12px;border-top:1px solid var(--border);}
+.size-grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;}
+.size-chip{padding:3px 7px;border:1px solid var(--border);border-radius:4px;font-size:10px;font-family:'IBM Plex Mono',monospace;cursor:pointer;transition:all 0.15s;background:var(--bg);color:var(--muted);}
+.size-chip.on{border-color:var(--gold);background:var(--gold);color:#000;font-weight:600;}
+
+/* CAPITAL MODULE */
+.cap-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.cap-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.cap-card.loan::before{background:linear-gradient(90deg,var(--cap),#e67e22);}
+.cap-card.personal::before{background:linear-gradient(90deg,var(--crm),#0096c7);}
+.cap-card.sacco::before{background:linear-gradient(90deg,var(--con),#52b788);}
+.cap-card.bank::before{background:linear-gradient(90deg,#2c3e50,#34495e);}
+.cap-source-icon{font-size:22px;margin-bottom:8px;}
+.cap-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+.cap-amount{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--cap);margin:5px 0;}
+.cap-progress{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:8px 0 5px;}
+.cap-progress-fill{height:100%;border-radius:4px;background:var(--cap);transition:width 0.4s;}
+.cap-meta{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+
+/* SALE */
+.sale-layout{display:grid;grid-template-columns:1fr 285px;gap:12px;}
+.sale-summary{background:var(--black);border-radius:var(--radius);padding:15px;position:sticky;top:64px;height:fit-content;border:2px solid var(--gold);}
+.sale-summary-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);color:#fff;}
+.summary-line{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;color:rgba(255,255,255,0.6);}
+.summary-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;font-family:'Barlow Condensed',sans-serif;padding-top:8px;border-top:1px solid rgba(255,255,255,0.15);margin-top:5px;color:#fff;}
+.summary-total span:last-child{color:var(--gold);}
+.sale-item-row{display:flex;gap:5px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 9px;margin-bottom:6px;}
+.sale-item-row.is-service{border-color:rgba(109,63,192,0.3);background:rgba(109,63,192,0.04);}
+
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px;}
+.sp-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:13px;text-align:center;transition:all 0.15s;}
+.sp-card:hover{border-color:var(--gold);}
+.sp-avatar{width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:#000;margin:0 auto 6px;}
+
+/* CRM */
+.crm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px;}
+.crm-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:13px;transition:all 0.15s;}
+.crm-card:hover{border-color:var(--crm);}
+.crm-avatar{width:38px;height:38px;border-radius:50%;background:var(--crm);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:7px;}
+
+/* PIN */
+.pin-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(5px);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.pin-overlay.open{opacity:1;pointer-events:all;}
+.pin-box{background:var(--surface);border:2px solid var(--exp);border-radius:14px;padding:26px 28px;width:320px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.pin-title{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.pin-sub{font-size:11.5px;color:var(--muted);margin-bottom:16px;}
+.pin-dots{display:flex;gap:9px;justify-content:center;margin-bottom:16px;}
+.pin-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--border);transition:all 0.15s;}
+.pin-dot.filled{background:var(--exp);border-color:var(--exp);}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px;}
+.pin-key{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.pin-key:hover{background:var(--gold);color:#000;border-color:var(--gold);}
+.pin-err{color:var(--exp);font-size:11.5px;font-family:'IBM Plex Mono',monospace;min-height:16px;margin-bottom:5px;}
+
+.progress-bar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-top:3px;}
+.progress-fill{height:100%;border-radius:3px;transition:width 0.3s;}
+
+.toast{position:fixed;bottom:17px;right:17px;background:var(--black);border:1px solid var(--gold);color:#fff;border-radius:8px;padding:9px 14px;font-size:12.5px;display:flex;align-items:center;gap:8px;z-index:999;transform:translateY(50px);opacity:0;transition:all 0.3s cubic-bezier(.34,1.4,.64,1);box-shadow:0 8px 30px rgba(0,0,0,0.25);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(212,160,23,0.3);border-radius:3px;}
+@media print{.sidebar,.topbar,.no-print{display:none!important;}.main{margin:0}}
+</style>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="logo-block">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg></div>
+    <div><div class="logo-name">ATVB <span>CREATIONS</span></div><div class="logo-slogan">"Simply the very Best"</div></div>
+  </div>
+  <div class="nav-label">Overview</div>
+  <div class="nav-item active" onclick="nav('dashboard',this)"><span class="nav-icon">▣</span> Dashboard</div>
+  <div class="nav-label">Inventory</div>
+  <div class="nav-item" onclick="nav('products',this)"><span class="nav-icon">👕</span> Products</div>
+  <div class="nav-item" onclick="nav('alerts',this)"><span class="nav-icon">⚡</span> Low Stock <span class="nav-badge" id="alert-badge">0</span></div>
+  <div class="nav-label">Services</div>
+  <div class="nav-item" onclick="nav('services',this)"><span class="nav-icon">🎨</span> Services</div>
+  <div class="nav-label">Sales</div>
+  <div class="nav-item" onclick="nav('orders',this)"><span class="nav-icon">📋</span> Orders</div>
+  <div class="nav-item" onclick="nav('new-sale',this)"><span class="nav-icon">＋</span> New Sale</div>
+  <div class="nav-label">Clients</div>
+  <div class="nav-item" onclick="nav('clients',this)"><span class="nav-icon">🏢</span> CRM Clients</div>
+  <div class="nav-label">Costs</div>
+  <div class="nav-item" onclick="nav('expenses',this)"><span class="nav-icon">💸</span> Expenses</div>
+  <div class="nav-item" onclick="nav('consumables',this)"><span class="nav-icon">🧴</span> Consumables</div>
+  <div class="nav-label">Capital</div>
+  <div class="nav-item" onclick="nav('capital',this)"><span class="nav-icon">🏦</span> Capital & Loans</div>
+  <div class="nav-label">Team</div>
+  <div class="nav-item" onclick="nav('salespersons',this)"><span class="nav-icon">👤</span> Sales Team</div>
+  <div class="nav-label">Reports</div>
+  <div class="nav-item" onclick="nav('analytics',this)"><span class="nav-icon">📈</span> Analytics</div>
+  <div class="sidebar-bottom">
+    <div class="sidebar-bottom-name">ATVB CREATIONS</div>
+    <div class="sidebar-bottom-loc">Kireka Business Center · Shop 6 · Uganda</div>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="topbar">
+    <div class="page-title" id="topbar-title">Dashboard</div>
+    <div class="search-wrap"><span style="color:var(--muted);font-size:12px">⌕</span><input type="text" placeholder="Search…" id="search-input" oninput="handleSearch(this.value)"></div>
+    <button class="btn btn-primary" id="topbar-btn" onclick="topbarAction()">＋ Add</button>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-icon">💰</span><div class="stat-label">Revenue (Month)</div><div class="stat-value" id="d-rev" style="font-size:17px">UGX 0</div><div class="stat-sub" id="d-rev-sub"></div></div>
+        <div class="stat-card red"><span class="stat-icon">💸</span><div class="stat-label">Total Costs (Month)</div><div class="stat-value" id="d-costs" style="font-size:17px;color:var(--exp)">UGX 0</div><div class="stat-sub">exp + consumables + restock</div></div>
+        <div class="stat-card green"><span class="stat-icon">📊</span><div class="stat-label">Net Profit (Month)</div><div class="stat-value" id="d-profit" style="font-size:17px">UGX 0</div><div class="stat-sub">revenue − all costs</div></div>
+        <div class="stat-card cap"><span class="stat-icon">🏦</span><div class="stat-label">Outstanding Loans</div><div class="stat-value" id="d-loans" style="font-size:17px;color:var(--cap)">UGX 0</div><div class="stat-sub" id="d-loans-sub"></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px">
+        <div class="card"><div class="card-header"><span class="card-title">Recent Orders</span><button class="btn btn-ghost btn-sm" onclick="nav('orders',null)">All →</button></div><table><thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="dash-orders"></tbody></table></div>
+        <div class="card"><div class="card-header"><span class="card-title">Capital Injections</span><button class="btn btn-ghost btn-sm" onclick="nav('capital',null)">All →</button></div><table><thead><tr><th>Source</th><th>Amount</th><th>Repaid</th><th>Balance</th></tr></thead><tbody id="dash-capital"></tbody></table></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <div class="card"><div class="card-header"><span class="card-title">Recent Expenses</span></div><table><thead><tr><th>Category</th><th>Amount</th><th>Date</th></tr></thead><tbody id="dash-expenses"></tbody></table></div>
+        <div class="card"><div class="card-header"><span class="card-title">Sales Team Today</span></div><table><thead><tr><th>Salesperson</th><th>Sales</th><th>Revenue</th></tr></thead><tbody id="dash-sp"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="page" id="page-products">
+      <div id="low-banner" style="display:none;background:rgba(212,160,23,0.08);border:1px solid rgba(212,160,23,0.3);border-radius:var(--radius);padding:8px 12px;align-items:center;gap:9px;margin-bottom:11px;font-size:12px;">⚠️ <strong id="low-count"></strong> are low or out of stock.<button class="btn btn-sm btn-primary" style="margin-left:auto" onclick="nav('alerts',null)">View →</button></div>
+      <div class="tabs" id="inv-tabs"><div class="tab active" onclick="setFilter('all',this)">All</div><div class="tab" onclick="setFilter('in',this)">In Stock</div><div class="tab" onclick="setFilter('low',this)">Low</div><div class="tab" onclick="setFilter('out',this)">Out</div></div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Product Catalog</span>
+          <select class="form-select" style="width:135px;padding:4px 7px;font-size:11.5px" id="cat-filter" onchange="renderProducts()"><option value="">All Categories</option><option>Jerseys & Kits</option><option>Shorts & Bottoms</option><option>Hoodies & Jackets</option><option>T-Shirts & Polos</option><option>Headwear</option><option>Accessories</option><option>Branded Gear</option><option>Footwear</option></select>
+          <button class="btn btn-primary btn-sm" onclick="openProductModal()">＋ Add</button>
+          <button class="btn btn-warn btn-sm" onclick="openRestockModal()">📦 Restock</button>
+        </div>
+        <table><thead><tr><th>Product</th><th>Category</th><th>Sizes</th><th>Price (UGX)</th><th>Cost/Unit</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="products-body"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="page" id="page-alerts">
+      <div class="card"><div class="card-header"><span class="card-title">⚡ Low & Out of Stock</span><button class="btn btn-warn btn-sm" onclick="openRestockModal()">📦 Restock Selected</button></div><table><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Reorder At</th><th>Cost/Unit</th><th>Action</th></tr></thead><tbody id="alerts-body"></tbody></table></div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="page" id="page-services">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px" id="service-cards"></div>
+      <div class="card"><div class="card-header"><span class="card-title">🎨 Service History</span></div><table><thead><tr><th>Order #</th><th>Customer</th><th>Service</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Date</th></tr></thead><tbody id="service-history"></tbody></table></div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="page" id="page-orders">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Sales Orders</span>
+          <div class="tabs" style="margin:0;background:none;border:none;padding:0" id="order-tabs"><div class="tab active" onclick="setOrderFilter('all',this)">All</div><div class="tab" onclick="setOrderFilter('completed',this)">Completed</div><div class="tab" onclick="setOrderFilter('pending',this)">Pending</div><div class="tab" onclick="setOrderFilter('cancelled',this)">Cancelled</div></div>
+          <button class="btn btn-primary btn-sm" onclick="nav('new-sale',null)">＋ New Sale</button>
+        </div>
+        <table><thead><tr><th>Order #</th><th>Customer</th><th>Type</th><th>Salesperson</th><th>Items</th><th>Total (UGX)</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="orders-body"></tbody></table>
+      </div>
+    </div>
+
+    <!-- NEW SALE -->
+    <div class="page" id="page-new-sale">
+      <div class="sale-layout">
+        <div>
+          <div class="card"><div class="card-header"><span class="card-title">Order Details</span></div>
+            <div style="padding:14px">
+              <div class="form-row-2">
+                <div class="form-group"><label class="form-label">Customer</label>
+                  <div style="display:flex;gap:5px"><select class="form-select" id="s-customer-select" onchange="onCustomerSelect(this.value)" style="flex:1"><option value="">— Select client —</option></select><button class="btn btn-crm btn-sm" onclick="openClientModal()" title="Add new">＋</button></div>
+                  <input class="form-input" id="s-customer-manual" placeholder="Or type name manually…" style="margin-top:4px;font-size:12px">
+                </div>
+                <div class="form-group"><label class="form-label">Customer Type</label><select class="form-select" id="s-channel"><option value="Walk-In">Walk-In</option><option value="System Client">System Client</option><option value="Online">Online</option></select></div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group"><label class="form-label">Salesperson</label><select class="form-select" id="s-sp"><option value="">— Select —</option></select></div>
+                <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="s-status"><option value="completed">Completed</option><option value="pending">Pending</option></select></div>
+              </div>
+              <div class="form-group"><label class="form-label">Notes</label><input class="form-input" id="s-notes" placeholder="Custom print, rush order, delivery…"></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><span class="card-title">Items</span>
+            <button class="btn btn-dark btn-sm" onclick="addSaleRow('product')">＋ Product</button>
+            <button class="btn btn-svc btn-sm" onclick="addSaleRow('service')">🎨 Service</button>
+          </div><div style="padding:11px" id="sale-items-wrap"><div class="empty"><div class="empty-icon">⚡</div><p>Add products or services.</p></div></div></div>
+        </div>
+        <div class="sale-summary">
+          <div class="sale-summary-title">⚡ Summary</div>
+          <div id="summary-lines"></div>
+          <div class="summary-total"><span>TOTAL</span><span id="summary-total">UGX 0</span></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center;font-weight:700" onclick="recordSale()">⚡ Record Sale</button>
+          <button class="btn btn-ghost" style="width:100%;margin-top:5px;justify-content:center;border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.4)" onclick="clearSale()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div class="page" id="page-clients">
+      <div class="stats-row"><div class="stat-card"><span class="stat-icon">🏢</span><div class="stat-label">Total Clients</div><div class="stat-value" id="crm-total">0</div></div><div class="stat-card"><span class="stat-icon">💰</span><div class="stat-label">Top Client Revenue</div><div class="stat-value" id="crm-top-rev" style="font-size:16px">UGX 0</div></div><div class="stat-card"><span class="stat-icon">📋</span><div class="stat-label">Total Orders</div><div class="stat-value" id="crm-orders">0</div></div><div class="stat-card"><span class="stat-icon">🔄</span><div class="stat-label">Repeat Clients</div><div class="stat-value" id="crm-repeat">0</div></div></div>
+      <div class="crm-grid" id="crm-cards"></div>
+      <div class="card"><div class="card-header"><span class="card-title">All Clients</span></div><table><thead><tr><th>Client</th><th>Type</th><th>Phone</th><th>Orders</th><th>Total Spent</th><th>Last Order</th><th>Actions</th></tr></thead><tbody id="crm-table"></tbody></table></div>
+    </div>
+
+    <!-- EXPENSES -->
+    <div class="page" id="page-expenses">
+      <div class="stats-row">
+        <div class="stat-card red"><div class="stat-label">Expenses (Month)</div><div class="stat-value" id="exp-month" style="font-size:16px;color:var(--exp)">UGX 0</div></div>
+        <div class="stat-card"><div class="stat-label">Restock Costs (Month)</div><div class="stat-value" id="exp-restock-month" style="font-size:16px;color:var(--cap)">UGX 0</div></div>
+        <div class="stat-card"><div class="stat-label">Consumables (Month)</div><div class="stat-value" id="exp-con-month" style="font-size:16px;color:var(--con)">UGX 0</div></div>
+        <div class="stat-card"><div class="stat-label">Total Year</div><div class="stat-value" id="exp-year" style="font-size:16px">UGX 0</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Expense Log</span>
+            <div class="tabs" style="margin:0;background:none;border:none;padding:0" id="exp-type-tabs"><div class="tab active" onclick="setExpFilter('all',this)">All</div><div class="tab" onclick="setExpFilter('fixed',this)">Fixed</div><div class="tab" onclick="setExpFilter('variable',this)">Variable</div><div class="tab" onclick="setExpFilter('restock',this)">Restock</div></div>
+            <button class="btn btn-exp btn-sm" onclick="openExpModal()">＋ Record</button>
+          </div>
+          <table><thead><tr><th>Category</th><th>Type</th><th>Amount (UGX)</th><th>Note</th><th>Date</th><th></th></tr></thead><tbody id="expenses-body"></tbody></table>
+        </div>
+        <div>
+          <div class="card"><div class="card-header"><span class="card-title">By Category (Month)</span></div><div style="padding:11px 14px" id="exp-cat-chart"></div></div>
+          <div class="card"><div class="card-header"><span class="card-title">Monthly Budgets</span><button class="btn btn-ghost btn-sm" onclick="openBudgetModal()">Edit</button></div><div style="padding:11px 14px" id="budget-overview"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSUMABLES -->
+    <div class="page" id="page-consumables">
+      <div class="stats-row"><div class="stat-card green"><div class="stat-label">Total Items</div><div class="stat-value" id="con-total">9</div></div><div class="stat-card"><div class="stat-label">Low / Out</div><div class="stat-value" id="con-low" style="color:var(--exp)">0</div></div><div class="stat-card red"><div class="stat-label">Spent This Month</div><div class="stat-value" id="con-spent" style="font-size:16px;color:var(--exp)">UGX 0</div></div><div class="stat-card"><div class="stat-label">Purchases Logged</div><div class="stat-value" id="con-purchases">0</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <div class="card"><div class="card-header"><span class="card-title">Stock Levels</span><button class="btn btn-con btn-sm" onclick="openConStockModal()">± Update</button></div><table><thead><tr><th>Consumable</th><th>Unit</th><th>In Stock</th><th>Min Level</th><th>Status</th></tr></thead><tbody id="consumables-stock-body"></tbody></table></div>
+        <div class="card"><div class="card-header"><span class="card-title">Purchase Log</span><button class="btn btn-con btn-sm" onclick="openConPurchaseModal()">＋ Log</button></div><table><thead><tr><th>Item</th><th>Qty</th><th>Cost (UGX)</th><th>Note</th><th>Date</th><th></th></tr></thead><tbody id="consumables-purchase-body"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- CAPITAL & LOANS -->
+    <div class="page" id="page-capital">
+      <div class="stats-row-5">
+        <div class="stat-card cap"><span class="stat-icon">🏦</span><div class="stat-label">Total Injected</div><div class="stat-value" id="cap-injected" style="font-size:16px;color:var(--cap)">UGX 0</div></div>
+        <div class="stat-card"><span class="stat-icon">✅</span><div class="stat-label">Total Repaid</div><div class="stat-value" id="cap-repaid" style="font-size:16px;color:var(--con)">UGX 0</div></div>
+        <div class="stat-card red"><span class="stat-icon">⏳</span><div class="stat-label">Outstanding</div><div class="stat-value" id="cap-outstanding" style="font-size:16px;color:var(--exp)">UGX 0</div></div>
+        <div class="stat-card"><span class="stat-icon">💳</span><div class="stat-label">Repaid This Month</div><div class="stat-value" id="cap-month" style="font-size:16px">UGX 0</div></div>
+        <div class="stat-card green"><span class="stat-icon">📊</span><div class="stat-label">Active Loans</div><div class="stat-value" id="cap-active">0</div></div>
+      </div>
+
+      <!-- Info banner -->
+      <div style="background:rgba(211,84,0,0.06);border:1px solid rgba(211,84,0,0.2);border-radius:var(--radius);padding:10px 14px;font-size:12px;color:var(--cap);margin-bottom:13px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:16px">ℹ️</span>
+        <span>Capital injections (loans, personal funds, SACCO) are tracked <strong>separately from revenue</strong>. They do not inflate your sales figures — but loan repayments are recorded as costs in your profit calculation.</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">💰 Capital Sources</span><button class="btn btn-cap btn-sm" onclick="openCapModal()">＋ Add Injection</button></div>
+            <div style="padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:11px" id="capital-cards">
+              <div class="empty" style="grid-column:1/-1"><div class="empty-icon">🏦</div><p>No capital injections yet.</p></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">📋 Repayment Log</span><button class="btn btn-con btn-sm" onclick="openRepayModal()">＋ Record Repayment</button></div>
+            <table><thead><tr><th>Source</th><th>Amount Paid</th><th>Note</th><th>Date</th><th></th></tr></thead><tbody id="repayment-body"></tbody></table>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">📊 Repayment Progress</span></div>
+            <div style="padding:12px 15px" id="repayment-progress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALESPERSONS -->
+    <div class="page" id="page-salespersons">
+      <div class="sp-grid" id="sp-cards"></div>
+      <div class="card"><div class="card-header"><span class="card-title">Team Performance</span></div><table><thead><tr><th>Name</th><th>Total Sales</th><th>Revenue</th><th>Avg Order</th><th>Walk-In</th><th>System</th><th>Online</th><th>Best Product</th></tr></thead><tbody id="sp-table"></tbody></table></div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="page" id="page-analytics">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label">Total Revenue</div><div class="stat-value" id="a-rev" style="font-size:16px">UGX 0</div><div class="stat-sub">sales only (excl. loans)</div></div>
+        <div class="stat-card red"><div class="stat-label">All Costs</div><div class="stat-value" id="a-exp" style="font-size:16px;color:var(--exp)">UGX 0</div><div class="stat-sub">exp + consumables + restock + repayments</div></div>
+        <div class="stat-card green"><div class="stat-label">Net Profit</div><div class="stat-value" id="a-net" style="font-size:16px">UGX 0</div></div>
+        <div class="stat-card"><div class="stat-label">Units Sold</div><div class="stat-value" id="a-units">0</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <div class="card"><div class="card-header"><span class="card-title">Top Products</span></div><table><thead><tr><th>#</th><th>Product</th><th>Units</th><th>Revenue (UGX)</th></tr></thead><tbody id="top-products"></tbody></table></div>
+        <div class="card"><div class="card-header"><span class="card-title">Revenue vs All Costs (6 months)</span></div><div style="padding:12px" id="rev-vs-exp"></div></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- PRODUCT MODAL -->
+<div class="overlay" id="product-overlay">
+  <div class="modal"><div class="modal-head"><div class="modal-title" id="p-modal-title">Add Product</div><button class="close-btn" onclick="closeProductModal()">✕</button></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Name *</label><input class="form-input" id="p-name"></div><div class="form-group"><label class="form-label">SKU</label><input class="form-input" id="p-sku"></div></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Category *</label><select class="form-select" id="p-cat"><option>Jerseys & Kits</option><option>Shorts & Bottoms</option><option>Hoodies & Jackets</option><option>T-Shirts & Polos</option><option>Headwear</option><option>Accessories</option><option>Branded Gear</option><option>Footwear</option></select></div><div class="form-group"><label class="form-label">Brand</label><input class="form-input" id="p-brand"></div></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Selling Price (UGX) *</label><input class="form-input" type="number" id="p-price" min="0" step="500"></div><div class="form-group"><label class="form-label">Cost per Unit (UGX)</label><input class="form-input" type="number" id="p-cost" min="0" step="500" placeholder="Used to calculate restock cost"></div></div>
+    <div class="form-group"><label class="form-label">Sizes</label><div class="size-grid" id="size-picker"><div class="size-chip" onclick="toggleSize(this)">XS</div><div class="size-chip" onclick="toggleSize(this)">S</div><div class="size-chip" onclick="toggleSize(this)">M</div><div class="size-chip" onclick="toggleSize(this)">L</div><div class="size-chip" onclick="toggleSize(this)">XL</div><div class="size-chip" onclick="toggleSize(this)">XXL</div><div class="size-chip" onclick="toggleSize(this)">3XL</div><div class="size-chip" onclick="toggleSize(this)">One Size</div><div class="size-chip" onclick="toggleSize(this)">Custom</div></div></div>
+    <div class="form-row-3"><div class="form-group"><label class="form-label">Stock *</label><input class="form-input" type="number" id="p-stock" min="0"></div><div class="form-group"><label class="form-label">Reorder At</label><input class="form-input" type="number" id="p-reorder" min="0"></div><div class="form-group"><label class="form-label">Color(s)</label><input class="form-input" id="p-color"></div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeProductModal()">Cancel</button><button class="btn btn-primary" onclick="saveProduct()">Save</button></div>
+  </div>
+</div>
+
+<!-- RESTOCK MODAL -->
+<div class="overlay" id="restock-overlay">
+  <div class="modal" style="border-top-color:var(--cap)">
+    <div class="modal-head"><div class="modal-title" style="color:var(--cap)">📦 Restock Products</div><button class="close-btn" onclick="closeRestockModal()">✕</button></div>
+    <div style="background:rgba(211,84,0,0.06);border:1px solid rgba(211,84,0,0.2);border-radius:6px;padding:9px 12px;font-size:12px;color:var(--cap);margin-bottom:13px">
+      💡 Restock cost is funded from business revenue and recorded as a <strong>Restock Expense</strong> in your cost breakdown.
+    </div>
+    <div id="restock-items"></div>
+    <div class="form-row-2" style="margin-top:10px">
+      <div class="form-group"><label class="form-label">Funded From</label><select class="form-select" id="restock-source"><option value="Revenue">Business Revenue</option><option value="Loan">Loan / External Capital</option><option value="Personal">Personal Funds</option></select></div>
+      <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="restock-date"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Note</label><input class="form-input" id="restock-note" placeholder="Supplier, batch info…"></div>
+    <div style="background:var(--bg2);border-radius:6px;padding:10px 13px;margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;color:var(--muted)">Total Restock Cost:</span>
+      <span id="restock-total" style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--cap)">UGX 0</span>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeRestockModal()">Cancel</button><button class="btn btn-warn" onclick="saveRestock()">📦 Confirm Restock</button></div>
+  </div>
+</div>
+
+<!-- EXPENSE MODAL -->
+<div class="overlay" id="exp-overlay">
+  <div class="modal exp-modal"><div class="modal-head"><div class="modal-title" style="color:var(--exp)">💸 Record Expense</div><button class="close-btn" onclick="closeExpModal()">✕</button></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Category *</label><select class="form-select" id="exp-cat"><optgroup label="Running Costs"><option>Rent</option><option>Salary</option><option>Saving</option><option>Electricity</option><option>Data</option><option>Water & Garbage</option><option>Transport</option><option>Machine Repairs</option></optgroup><optgroup label="Other"><option>Other</option></optgroup></select></div><div class="form-group"><label class="form-label">Type *</label><select class="form-select" id="exp-type"><option value="fixed">Fixed (monthly)</option><option value="variable">Variable (one-off)</option></select></div></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Amount (UGX) *</label><input class="form-input" type="number" id="exp-amount" min="0" step="500"></div><div class="form-group"><label class="form-label">Date *</label><input class="form-input" type="date" id="exp-date"></div></div>
+    <div class="form-group"><label class="form-label">Note</label><input class="form-input" id="exp-note" placeholder="e.g. March rent…"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeExpModal()">Cancel</button><button class="btn btn-exp" onclick="saveExpense()">Record</button></div>
+  </div>
+</div>
+
+<!-- BUDGET MODAL -->
+<div class="overlay" id="budget-overlay">
+  <div class="modal"><div class="modal-head"><div class="modal-title">Monthly Budgets</div><button class="close-btn" onclick="closeBudgetModal()">✕</button></div><div id="budget-form-fields"></div><div class="modal-footer"><button class="btn btn-ghost" onclick="closeBudgetModal()">Cancel</button><button class="btn btn-primary" onclick="saveBudgets()">Save</button></div></div>
+</div>
+
+<!-- CON STOCK MODAL -->
+<div class="overlay" id="con-stock-overlay">
+  <div class="modal con-modal"><div class="modal-head"><div class="modal-title" style="color:var(--con)">🧴 Update Stock</div><button class="close-btn" onclick="closeConStockModal()">✕</button></div><div id="con-stock-fields"></div><div class="modal-footer"><button class="btn btn-ghost" onclick="closeConStockModal()">Cancel</button><button class="btn btn-con" onclick="saveConStock()">Save</button></div></div>
+</div>
+
+<!-- CON PURCHASE MODAL -->
+<div class="overlay" id="con-purchase-overlay">
+  <div class="modal con-modal"><div class="modal-head"><div class="modal-title" style="color:var(--con)">＋ Log Purchase</div><button class="close-btn" onclick="closeConPurchaseModal()">✕</button></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Item *</label><select class="form-select" id="con-pur-item"></select></div><div class="form-group"><label class="form-label">Qty Bought</label><input class="form-input" type="number" id="con-pur-qty" min="1" value="1"></div></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Total Cost (UGX) *</label><input class="form-input" type="number" id="con-pur-cost" min="0" step="500"></div><div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="con-pur-date"></div></div>
+    <div class="form-group"><label class="form-label">Note</label><input class="form-input" id="con-pur-note" placeholder="Supplier, brand…"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeConPurchaseModal()">Cancel</button><button class="btn btn-con" onclick="saveConPurchase()">Log</button></div>
+  </div>
+</div>
+
+<!-- CAPITAL INJECTION MODAL -->
+<div class="overlay" id="cap-overlay">
+  <div class="modal cap-modal">
+    <div class="modal-head"><div class="modal-title" id="cap-modal-title" style="color:var(--cap)">🏦 Add Capital Injection</div><button class="close-btn" onclick="closeCapModal()">✕</button></div>
+    <div style="background:rgba(211,84,0,0.06);border:1px solid rgba(211,84,0,0.2);border-radius:6px;padding:9px 12px;font-size:12px;color:var(--cap);margin-bottom:12px">
+      💡 This money is tracked <strong>separately from your sales revenue</strong>. It shows how much external capital is in the business and how much you owe.
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Label / Name *</label><input class="form-input" id="cap-label" placeholder="e.g. Centenary Bank Loan, Personal Savings…"></div>
+      <div class="form-group"><label class="form-label">Source Type *</label>
+        <select class="form-select" id="cap-source">
+          <option value="bank">🏦 Bank Loan</option>
+          <option value="sacco">🤝 SACCO Loan</option>
+          <option value="personal">💼 Personal Income</option>
+          <option value="investor">📈 Investor</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Amount Injected (UGX) *</label><input class="form-input" type="number" id="cap-amount" min="0" step="1000" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Date Received *</label><input class="form-input" type="date" id="cap-date"></div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Is This a Loan? (Repayable)</label><select class="form-select" id="cap-is-loan"><option value="yes">Yes — needs to be repaid</option><option value="no">No — gift / personal equity</option></select></div>
+      <div class="form-group"><label class="form-label">Interest Rate (% p.a.)</label><input class="form-input" type="number" id="cap-interest" min="0" step="0.1" placeholder="0 if none"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Purpose / Used For</label><input class="form-input" id="cap-purpose" placeholder="e.g. Stock restocking, machine purchase, rent…"></div>
+    <div class="form-group"><label class="form-label">Notes</label><input class="form-input" id="cap-notes" placeholder="Any additional details…"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeCapModal()">Cancel</button><button class="btn btn-cap" onclick="saveCapital()">💰 Record Injection</button></div>
+  </div>
+</div>
+
+<!-- REPAYMENT MODAL -->
+<div class="overlay" id="repay-overlay">
+  <div class="modal con-modal">
+    <div class="modal-head"><div class="modal-title" style="color:var(--con)">✅ Record Repayment</div><button class="close-btn" onclick="closeRepayModal()">✕</button></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Capital Source *</label><select class="form-select" id="repay-source"></select></div>
+      <div class="form-group"><label class="form-label">Amount Paid (UGX) *</label><input class="form-input" type="number" id="repay-amount" min="0" step="500" placeholder="0"></div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Date *</label><input class="form-input" type="date" id="repay-date"></div>
+      <div class="form-group"><label class="form-label">Paid From</label><select class="form-select" id="repay-from"><option value="Revenue">Business Revenue</option><option value="Personal">Personal Funds</option><option value="Other">Other</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Note</label><input class="form-input" id="repay-note" placeholder="Installment #, bank ref…"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeRepayModal()">Cancel</button><button class="btn btn-con" onclick="saveRepayment()">✅ Record</button></div>
+  </div>
+</div>
+
+<!-- CLIENT MODAL -->
+<div class="overlay" id="client-overlay">
+  <div class="modal crm-modal"><div class="modal-head"><div class="modal-title" id="client-modal-title" style="color:var(--crm)">🏢 Add Client</div><button class="close-btn" onclick="closeClientModal()">✕</button></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Client Name *</label><input class="form-input" id="cl-name"></div><div class="form-group"><label class="form-label">Type</label><select class="form-select" id="cl-type"><option value="Business">Business / Club</option><option value="Individual">Individual</option><option value="School">School</option><option value="Organisation">Organisation</option></select></div></div>
+    <div class="form-row-2"><div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="cl-phone"></div><div class="form-group"><label class="form-label">Email</label><input class="form-input" id="cl-email" type="email"></div></div>
+    <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="cl-address"></div>
+    <div class="form-group"><label class="form-label">Notes</label><input class="form-input" id="cl-notes"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeClientModal()">Cancel</button><button class="btn btn-crm" onclick="saveClient()">Save Client</button></div>
+  </div>
+</div>
+
+<!-- SP MODAL -->
+<div class="overlay" id="sp-overlay">
+  <div class="modal" style="width:380px"><div class="modal-head"><div class="modal-title" id="sp-modal-title">Add Salesperson</div><button class="close-btn" onclick="closeSPModal()">✕</button></div>
+    <div class="form-group"><label class="form-label">Name *</label><input class="form-input" id="sp-name"></div>
+    <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="sp-phone"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeSPModal()">Cancel</button><button class="btn btn-primary" onclick="saveSP()">Save</button></div>
+  </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div class="overlay" id="invoice-overlay">
+  <div class="modal" style="width:670px;max-width:96vw"><div class="modal-head no-print"><div class="modal-title">Invoice</div><div style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print</button><button class="close-btn" onclick="closeInvoice()">✕</button></div></div><div id="invoice-content"></div></div>
+</div>
+
+<!-- PIN OVERLAY -->
+<div class="pin-overlay" id="pin-overlay">
+  <div class="pin-box">
+    <div class="pin-title">🔐 Admin Approval</div>
+    <div class="pin-sub">Enter admin PIN to cancel order <span id="pin-order-id" style="color:var(--exp);font-family:'IBM Plex Mono',monospace"></span></div>
+    <div class="pin-dots" id="pin-dots"></div>
+    <div class="pin-err" id="pin-err"></div>
+    <div class="pin-pad">
+      <div class="pin-key" onclick="pinKey('1')">1</div><div class="pin-key" onclick="pinKey('2')">2</div><div class="pin-key" onclick="pinKey('3')">3</div>
+      <div class="pin-key" onclick="pinKey('4')">4</div><div class="pin-key" onclick="pinKey('5')">5</div><div class="pin-key" onclick="pinKey('6')">6</div>
+      <div class="pin-key" onclick="pinKey('7')">7</div><div class="pin-key" onclick="pinKey('8')">8</div><div class="pin-key" onclick="pinKey('9')">9</div>
+      <div class="pin-key" onclick="pinClear()" style="font-size:12px">CLR</div><div class="pin-key" onclick="pinKey('0')">0</div><div class="pin-key" onclick="pinBack()" style="font-size:14px">⌫</div>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="closePinOverlay()">Cancel</button>
+    <div style="font-size:10px;color:var(--muted);margin-top:8px;font-family:'IBM Plex Mono',monospace">Default PIN: 1234</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toast-icon">⚡</span><span id="toast-msg">Done</span></div>
+
+<script>
+// ── DATA ───────────────────────────────────────────────────────────────────
+let products     = JSON.parse(localStorage.getItem('atvb-products')   || '[]');
+let orders       = JSON.parse(localStorage.getItem('atvb-orders')     || '[]');
+let salespersons = JSON.parse(localStorage.getItem('atvb-sp')         || '[]');
+let expenses     = JSON.parse(localStorage.getItem('atvb-expenses')   || '[]');
+let conPurchases = JSON.parse(localStorage.getItem('atvb-con-pur')    || '[]');
+let budgets      = JSON.parse(localStorage.getItem('atvb-budgets')    || '{}');
+let conStock     = JSON.parse(localStorage.getItem('atvb-con-stock')  || '{}');
+let clients      = JSON.parse(localStorage.getItem('atvb-clients')    || '[]');
+let capitals     = JSON.parse(localStorage.getItem('atvb-capitals')   || '[]');
+let repayments   = JSON.parse(localStorage.getItem('atvb-repayments') || '[]');
+let adminPin     = localStorage.getItem('atvb-pin') || '1234';
+
+const CONSUMABLES=[{id:'SB',name:'Shopping Bags',unit:'pcs'},{id:'PA',name:'Paste',unit:'kg'},{id:'RE',name:'Reducer',unit:'litres'},{id:'RP',name:'Ream of Paper',unit:'reams'},{id:'IN',name:'Ink',unit:'litres'},{id:'VS',name:'Vinyl Stickers',unit:'rolls'},{id:'DP',name:'DTF Powder',unit:'kg'},{id:'DR',name:'DTF Roll Film',unit:'rolls'},{id:'CS',name:'Cleaning Solution',unit:'litres'}];
+const EXP_CATS=['Rent','Salary','Saving','Electricity','Data','Water & Garbage','Transport','Machine Repairs'];
+const SERVICE_DEFS=[{id:'SVC-BRD',name:'Branding',icon:'🏷️',desc:'Custom logo & brand placement.'},{id:'SVC-VNL',name:'Vinyl',icon:'✂️',desc:'Vinyl cutting & heat-press transfers.'},{id:'SVC-DTF',name:'DTF',icon:'🖨️',desc:'Direct To Film — full colour transfers.'}];
+const CAP_ICONS={bank:'🏦',sacco:'🤝',personal:'💼',investor:'📈',other:'💰'};
+const CAP_LABELS={bank:'Bank Loan',sacco:'SACCO Loan',personal:'Personal Income',investor:'Investor',other:'Other'};
+
+const save=()=>{
+  localStorage.setItem('atvb-products',JSON.stringify(products));
+  localStorage.setItem('atvb-orders',JSON.stringify(orders));
+  localStorage.setItem('atvb-sp',JSON.stringify(salespersons));
+  localStorage.setItem('atvb-expenses',JSON.stringify(expenses));
+  localStorage.setItem('atvb-con-pur',JSON.stringify(conPurchases));
+  localStorage.setItem('atvb-budgets',JSON.stringify(budgets));
+  localStorage.setItem('atvb-con-stock',JSON.stringify(conStock));
+  localStorage.setItem('atvb-clients',JSON.stringify(clients));
+  localStorage.setItem('atvb-capitals',JSON.stringify(capitals));
+  localStorage.setItem('atvb-repayments',JSON.stringify(repayments));
+};
+
+const uid=()=>Math.random().toString(36).slice(2,8).toUpperCase();
+const fmt=n=>'UGX '+Math.round(Number(n)||0).toLocaleString('en-UG');
+const fmtS=n=>{n=Math.round(n||0);return n>=1000000?'UGX '+(n/1000000).toFixed(1)+'M':n>=1000?'UGX '+(n/1000).toFixed(0)+'K':'UGX '+n.toLocaleString();};
+const todayD=d=>new Date(d).toDateString()===new Date().toDateString();
+const thisMonth=d=>{const D=new Date(d),N=new Date();return D.getMonth()===N.getMonth()&&D.getFullYear()===N.getFullYear();};
+const thisYear=d=>new Date(d).getFullYear()===new Date().getFullYear();
+const fmtDate=d=>new Date(d).toLocaleDateString('en-UG',{month:'short',day:'numeric',year:'numeric'});
+const initials=n=>n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+const getConMin=id=>({SB:50,PA:2,RE:2,RP:3,IN:2,VS:2,DP:2,DR:2,CS:2}[id]||1);
+const stPill=s=>({completed:'pill-green',pending:'pill-yellow',cancelled:'pill-cancel'}[s]||'pill-gray');
+
+// Total cost helpers — all costs including restock expenses, consumables, repayments
+const allCostsMonth=()=>
+  expenses.filter(e=>thisMonth(e.date)).reduce((a,e)=>a+e.amount,0)+
+  conPurchases.filter(p=>thisMonth(p.date)).reduce((a,p)=>a+p.cost,0)+
+  repayments.filter(r=>thisMonth(r.date)).reduce((a,r)=>a+r.amount,0);
+
+const allCostsTotal=()=>
+  expenses.reduce((a,e)=>a+e.amount,0)+
+  conPurchases.reduce((a,p)=>a+p.cost,0)+
+  repayments.reduce((a,r)=>a+r.amount,0);
+
+const capRepaidFor=id=>repayments.filter(r=>r.capitalId===id).reduce((a,r)=>a+r.amount,0);
+const capOutstanding=id=>{const c=capitals.find(x=>x.id===id);if(!c)return 0;return Math.max(0,c.amount-capRepaidFor(id));};
+
+function toast(msg,icon='⚡'){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;document.getElementById('toast-icon').textContent=icon;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
+
+// ── NAV ────────────────────────────────────────────────────────────────────
+const PAGES={dashboard:'Dashboard',products:'Products',alerts:'Low Stock',services:'Services',orders:'Orders','new-sale':'New Sale',clients:'CRM Clients',expenses:'Expenses',consumables:'Consumables',capital:'Capital & Loans',salespersons:'Sales Team',analytics:'Analytics'};
+const TBTN={dashboard:'＋ Product',products:'＋ Product',alerts:'📦 Restock',services:'＋ Sale',orders:'＋ Sale','new-sale':'Clear',clients:'＋ Client',expenses:'＋ Expense',consumables:'＋ Purchase',capital:'＋ Injection',salespersons:'＋ Salesperson',analytics:'＋ Sale'};
+let searchQ='';
+function nav(page,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('topbar-title').textContent=PAGES[page]||page;
+  document.getElementById('topbar-btn').textContent=TBTN[page]||'＋';
+  updateBadge();
+  const r={dashboard:renderDashboard,products:renderProducts,alerts:renderAlerts,services:renderServices,orders:renderOrders,'new-sale':initSale,clients:renderClients,expenses:renderExpenses,consumables:renderConsumables,capital:renderCapital,salespersons:renderSP,analytics:renderAnalytics};
+  if(r[page])r[page]();
+}
+function topbarAction(){
+  const a=document.querySelector('.page.active')?.id.replace('page-','');
+  if(['dashboard','products'].includes(a))openProductModal();
+  else if(a==='alerts')openRestockModal();
+  else if(a==='expenses')openExpModal();
+  else if(a==='consumables')openConPurchaseModal();
+  else if(a==='salespersons')openSPModal();
+  else if(a==='clients')openClientModal();
+  else if(a==='capital')openCapModal();
+  else if(a==='new-sale')clearSale();
+  else nav('new-sale',null);
+}
+function handleSearch(v){searchQ=v.toLowerCase();const a=document.querySelector('.page.active')?.id.replace('page-','');if(a==='products')renderProducts();if(a==='orders')renderOrders();}
+function updateBadge(){document.getElementById('alert-badge').textContent=products.filter(p=>p.stock<=p.reorder).length;}
+
+// ── DASHBOARD ──────────────────────────────────────────────────────────────
+function renderDashboard(){
+  const mRev=orders.filter(o=>o.status==='completed'&&thisMonth(o.date)).reduce((a,o)=>a+o.total,0);
+  const mCosts=allCostsMonth();
+  const net=mRev-mCosts;
+  document.getElementById('d-rev').textContent=fmtS(mRev);
+  document.getElementById('d-rev-sub').textContent=orders.filter(o=>o.status==='completed'&&thisMonth(o.date)).length+' orders completed';
+  document.getElementById('d-costs').textContent=fmtS(mCosts);
+  const pEl=document.getElementById('d-profit');pEl.textContent=fmtS(Math.abs(net));pEl.style.color=net>=0?'var(--con)':'var(--exp)';
+
+  // loans outstanding
+  const outstanding=capitals.filter(c=>c.isLoan).reduce((a,c)=>a+capOutstanding(c.id),0);
+  document.getElementById('d-loans').textContent=fmtS(outstanding);
+  document.getElementById('d-loans-sub').textContent=capitals.filter(c=>c.isLoan&&capOutstanding(c.id)>0).length+' active loans';
+
+  document.getElementById('dash-orders').innerHTML=[...orders].reverse().slice(0,5).map(o=>`<tr><td><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--gold)">#${o.id}</span></td><td><strong>${o.customer}</strong></td><td><strong>${fmt(o.total)}</strong></td><td><span class="pill ${stPill(o.status)}">${o.status}</span></td></tr>`).join('')||'<tr><td colspan="4"><div class="empty"><p>No orders.</p></div></td></tr>';
+
+  document.getElementById('dash-capital').innerHTML=capitals.length?capitals.map(c=>{const rep=capRepaidFor(c.id);const out=capOutstanding(c.id);return`<tr><td><strong>${c.label}</strong><br><span style="font-size:10px;color:var(--muted)">${CAP_LABELS[c.source]||c.source}</span></td><td style="color:var(--cap);font-weight:600">${fmtS(c.amount)}</td><td style="color:var(--con)">${fmtS(rep)}</td><td style="${out>0?'color:var(--exp)':'color:var(--con)'}"><strong>${fmtS(out)}</strong></td></tr>`;}).join(''):'<tr><td colspan="4"><div class="empty"><p>No capital recorded.</p></div></td></tr>';
+
+  document.getElementById('dash-expenses').innerHTML=[...expenses].reverse().slice(0,5).map(e=>`<tr><td><strong>${e.category}</strong></td><td style="color:var(--exp);font-weight:600">${fmt(e.amount)}</td><td style="font-size:10px;color:var(--muted)">${fmtDate(e.date)}</td></tr>`).join('')||'<tr><td colspan="3"><div class="empty"><p>No expenses.</p></div></td></tr>';
+
+  if(!salespersons.length){document.getElementById('dash-sp').innerHTML='<tr><td colspan="3"><div class="empty"><p>No team members.</p></div></td></tr>';return;}
+  const todO=orders.filter(o=>todayD(o.date)&&o.status==='completed');
+  document.getElementById('dash-sp').innerHTML=salespersons.map(sp=>{const s=todO.filter(o=>o.salesperson===sp.id);const r=s.reduce((a,o)=>a+o.total,0);return`<tr><td><strong>${sp.name}</strong></td><td>${s.length}</td><td>${fmtS(r)}</td></tr>`;}).join('');
+}
+
+// ── PRODUCTS ───────────────────────────────────────────────────────────────
+let invFilter='all',editingId=null,selectedSizes=[];
+function renderProducts(){
+  const low=products.filter(p=>p.stock<=p.reorder).length;
+  const b=document.getElementById('low-banner');b.style.display=low?'flex':'none';if(low)document.getElementById('low-count').textContent=low+' product'+(low!==1?'s':'');
+  const catF=document.getElementById('cat-filter').value;
+  const list=products.filter(p=>{const s=p.stock,r=p.reorder;return(invFilter==='all'||(invFilter==='in'&&s>r)||(invFilter==='low'&&s>0&&s<=r)||(invFilter==='out'&&s===0))&&(!catF||p.category===catF)&&(!searchQ||p.name.toLowerCase().includes(searchQ)||(p.sku||'').toLowerCase().includes(searchQ));});
+  const body=document.getElementById('products-body');
+  if(!list.length){body.innerHTML='<tr><td colspan="8"><div class="empty"><div class="empty-icon">👕</div><p>No products match.</p></div></td></tr>';return;}
+  body.innerHTML=list.map(p=>{const[cls,lbl]=p.stock===0?['pill-red','Out']:p.stock<=p.reorder?['pill-yellow','Low']:['pill-green','OK'];return`<tr><td><div style="font-weight:600">${p.name}</div><div style="font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace">${p.sku||'—'}${p.color?' · '+p.color:''}</div></td><td><span class="pill pill-gray">${p.category}</span></td><td style="font-size:10px;color:var(--muted)">${(p.sizes||[]).join(', ')||'—'}</td><td><strong>${fmt(p.price)}</strong></td><td style="color:var(--muted)">${p.cost?fmt(p.cost):'—'}</td><td><strong>${p.stock}</strong></td><td><span class="pill ${cls}">${lbl}</span></td><td><div style="display:flex;gap:3px"><button class="btn btn-ghost btn-sm" onclick="openProductModal('${p.id}')">Edit</button><button class="btn btn-warn btn-sm" onclick="openRestockModalFor('${p.id}')">Restock</button><button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">✕</button></div></td></tr>`;}).join('');
+}
+function setFilter(f,el){invFilter=f;document.querySelectorAll('#inv-tabs .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderProducts();}
+function openProductModal(id=null){editingId=id;selectedSizes=[];document.getElementById('p-modal-title').textContent=id?'Edit Product':'Add Product';document.querySelectorAll('.size-chip').forEach(c=>c.classList.remove('on'));if(id){const p=products.find(x=>x.id===id);document.getElementById('p-name').value=p.name;document.getElementById('p-sku').value=p.sku||'';document.getElementById('p-cat').value=p.category;document.getElementById('p-brand').value=p.brand||'';document.getElementById('p-price').value=p.price;document.getElementById('p-cost').value=p.cost||'';document.getElementById('p-stock').value=p.stock;document.getElementById('p-reorder').value=p.reorder||10;document.getElementById('p-color').value=p.color||'';selectedSizes=p.sizes||[];document.querySelectorAll('.size-chip').forEach(c=>{if(selectedSizes.includes(c.textContent))c.classList.add('on');});}else{['p-name','p-sku','p-brand','p-price','p-cost','p-stock','p-color'].forEach(i=>document.getElementById(i).value='');document.getElementById('p-reorder').value=10;document.getElementById('p-cat').value='Jerseys & Kits';}document.getElementById('product-overlay').classList.add('open');}
+function closeProductModal(){document.getElementById('product-overlay').classList.remove('open');editingId=null;}
+function toggleSize(el){el.classList.toggle('on');selectedSizes=Array.from(document.querySelectorAll('.size-chip.on')).map(c=>c.textContent);}
+function saveProduct(){const name=document.getElementById('p-name').value.trim(),price=parseFloat(document.getElementById('p-price').value),stock=parseInt(document.getElementById('p-stock').value);if(!name||isNaN(price)||isNaN(stock)){toast('Fill Name, Price & Stock','⚠️');return;}const d={name,price,stock,sku:document.getElementById('p-sku').value.trim()||uid(),category:document.getElementById('p-cat').value,brand:document.getElementById('p-brand').value.trim(),cost:parseFloat(document.getElementById('p-cost').value)||0,reorder:parseInt(document.getElementById('p-reorder').value)||10,color:document.getElementById('p-color').value.trim(),sizes:selectedSizes};if(editingId){const i=products.findIndex(p=>p.id===editingId);products[i]={...products[i],...d};toast('Updated','✏️');}else{products.push({id:uid(),...d});toast('Added','👕');}save();closeProductModal();renderProducts();updateBadge();}
+function deleteProduct(id){if(!confirm('Delete?'))return;products=products.filter(p=>p.id!==id);save();renderProducts();updateBadge();}
+function renderAlerts(){document.getElementById('alerts-body').innerHTML=products.filter(p=>p.stock<=p.reorder).map(p=>`<tr><td><strong>${p.name}</strong><br><span style="font-size:10px;color:var(--muted)">${p.sku||'—'}</span></td><td><span class="pill pill-gray">${p.category}</span></td><td><span class="pill ${p.stock===0?'pill-red':'pill-yellow'}">${p.stock}</span></td><td>${p.reorder}</td><td style="color:var(--muted)">${p.cost?fmt(p.cost)+'/unit':'—'}</td><td><button class="btn btn-warn btn-sm" onclick="openRestockModalFor('${p.id}')">📦 Restock</button></td></tr>`).join('')||'<tr><td colspan="6"><div class="empty"><div class="empty-icon">✅</div><p>All well stocked!</p></div></td></tr>';}
+
+// ── RESTOCK (Expense from Revenue) ─────────────────────────────────────────
+let restockRows=[];
+function openRestockModal(){
+  restockRows=products.filter(p=>p.stock<=p.reorder).map(p=>({id:p.id,name:p.name,qty:p.reorder-p.stock+10,cost:p.cost||0}));
+  if(!restockRows.length)restockRows=products.slice(0,3).map(p=>({id:p.id,name:p.name,qty:10,cost:p.cost||0}));
+  document.getElementById('restock-date').value=new Date().toISOString().slice(0,10);
+  renderRestockItems();
+  document.getElementById('restock-overlay').classList.add('open');
+}
+function openRestockModalFor(pid){
+  const p=products.find(x=>x.id===pid);
+  restockRows=[{id:p.id,name:p.name,qty:Math.max(p.reorder-p.stock+10,10),cost:p.cost||0}];
+  document.getElementById('restock-date').value=new Date().toISOString().slice(0,10);
+  renderRestockItems();
+  document.getElementById('restock-overlay').classList.add('open');
+}
+function renderRestockItems(){
+  let total=0;
+  document.getElementById('restock-items').innerHTML=restockRows.map((r,i)=>{
+    const sub=r.qty*r.cost;total+=sub;
+    return`<div style="display:grid;grid-template-columns:2fr 80px 100px 80px 26px;gap:7px;align-items:center;margin-bottom:8px;padding:8px 10px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+      <select class="form-select" style="font-size:12px" onchange="updateRestockRow(${i},'id',this.value)">${products.map(p=>`<option value="${p.id}" ${p.id===r.id?'selected':''}>${p.name}</option>`).join('')}</select>
+      <div><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">QTY</div><input type="number" class="form-input" value="${r.qty}" min="1" style="font-size:12px" onchange="updateRestockRow(${i},'qty',parseInt(this.value)||1)"></div>
+      <div><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">COST/UNIT (UGX)</div><input type="number" class="form-input" value="${r.cost}" min="0" step="100" style="font-size:12px" onchange="updateRestockRow(${i},'cost',parseFloat(this.value)||0)"></div>
+      <div style="text-align:right"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">SUBTOTAL</div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--cap)">${fmt(sub)}</div></div>
+      <button class="btn btn-danger btn-sm" onclick="removeRestockRow(${i})" style="padding:4px 6px">✕</button>
+    </div>`;
+  }).join('');
+  // add row button
+  document.getElementById('restock-items').innerHTML+=`<button class="btn btn-ghost btn-sm" style="margin-bottom:8px" onclick="addRestockRow()">＋ Add Product</button>`;
+  document.getElementById('restock-total').textContent=fmt(total);
+}
+function updateRestockRow(i,k,v){
+  if(k==='id'){const p=products.find(x=>x.id===v);restockRows[i].id=v;restockRows[i].name=p.name;restockRows[i].cost=p.cost||0;}
+  else restockRows[i][k]=v;
+  renderRestockItems();
+}
+function removeRestockRow(i){restockRows.splice(i,1);renderRestockItems();}
+function addRestockRow(){if(!products.length)return;const p=products[0];restockRows.push({id:p.id,name:p.name,qty:10,cost:p.cost||0});renderRestockItems();}
+function closeRestockModal(){document.getElementById('restock-overlay').classList.remove('open');restockRows=[];}
+
+function saveRestock(){
+  if(!restockRows.length){toast('No items to restock','⚠️');return;}
+  const date=document.getElementById('restock-date').value;
+  const source=document.getElementById('restock-source').value;
+  const note=document.getElementById('restock-note').value.trim();
+  let totalCost=0;
+  restockRows.forEach(r=>{
+    const p=products.find(x=>x.id===r.id);
+    if(p){p.stock+=r.qty;if(r.cost)p.cost=r.cost;}
+    const sub=r.qty*(r.cost||0);totalCost+=sub;
+  });
+  // Record as Restock Expense
+  expenses.push({id:uid(),category:'Restock — '+(restockRows.map(r=>r.name).join(', ').slice(0,40)),type:'restock',amount:totalCost,note:`Funded from ${source}. ${note}`,date,isRestock:true,items:restockRows.map(r=>({...r}))});
+  save();closeRestockModal();renderProducts();updateBadge();renderExpenses();
+  toast(`Restock recorded! ${restockRows.length} product(s) · ${fmt(totalCost)}','📦`);
+}
+
+// ── SERVICES ───────────────────────────────────────────────────────────────
+function renderServices(){
+  const so=orders.filter(o=>o.items.some(i=>i.type==='service'));
+  document.getElementById('service-cards').innerHTML=SERVICE_DEFS.map(svc=>{const jobs=so.reduce((a,o)=>a+o.items.filter(i=>i.serviceId===svc.id).length,0);const rev=so.reduce((a,o)=>a+o.items.filter(i=>i.serviceId===svc.id).reduce((b,i)=>b+(i.price||0)*(i.qty||1),0),0);return`<div style="background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px;position:relative;overflow:hidden;box-shadow:var(--shadow)"><div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--svc),#a47de8)"></div><div style="font-size:24px;margin-bottom:8px">${svc.icon}</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1px">${svc.name}</div><div style="font-size:11.5px;color:var(--muted);margin:4px 0 9px;line-height:1.4">${svc.desc}</div><span class="pill pill-purple">Variable pricing</span><div style="display:flex;justify-content:space-between;margin-top:11px;padding-top:9px;border-top:1px solid var(--border)"><div style="text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700">${jobs}</div><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase">Jobs</div></div><div style="text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--gold)">${fmtS(rev)}</div><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase">Revenue</div></div></div><button class="btn btn-svc btn-sm" style="width:100%;justify-content:center;margin-top:9px" onclick="quickAddService('${svc.id}')">🎨 Record Job</button></div>`;}).join('');
+  const all=[];orders.forEach(o=>o.items.filter(i=>i.type==='service').forEach(i=>{all.push({orderId:o.id,customer:o.customer,name:i.name,desc:i.desc||'—',qty:i.qty||1,price:i.price,total:(i.price||0)*(i.qty||1),date:o.date});}));
+  document.getElementById('service-history').innerHTML=all.length?[...all].reverse().map(r=>`<tr><td><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--gold)">#${r.orderId}</span></td><td><strong>${r.customer}</strong></td><td><span class="pill pill-purple">${r.name}</span></td><td style="font-size:11px;color:var(--muted)">${r.desc}</td><td>${r.qty}</td><td>${fmt(r.price)}</td><td><strong>${fmt(r.total)}</strong></td><td style="font-size:10px;color:var(--muted)">${fmtDate(r.date)}</td></tr>`).join(''):'<tr><td colspan="8"><div class="empty"><div class="empty-icon">🎨</div><p>No service jobs yet.</p></div></td></tr>';
+}
+function quickAddService(svcId){nav('new-sale',null);setTimeout(()=>addSaleRow('service',svcId),200);}
+
+// ── ORDERS ─────────────────────────────────────────────────────────────────
+let orderFilter='all';
+function setOrderFilter(f,el){orderFilter=f;document.querySelectorAll('#order-tabs .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderOrders();}
+function renderOrders(){
+  const list=orders.filter(o=>(!searchQ||o.customer.toLowerCase().includes(searchQ)||o.id.toLowerCase().includes(searchQ))&&(orderFilter==='all'||o.status===orderFilter));
+  const chC={'Walk-In':'pill-black','System Client':'pill-crm','Online':'pill-purple'};
+  document.getElementById('orders-body').innerHTML=[...list].reverse().map(o=>{const sp=salespersons.find(s=>s.id===o.salesperson);return`<tr style="${o.status==='cancelled'?'opacity:0.55':''}"><td><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--gold)">#${o.id}</span></td><td><strong>${o.customer}</strong></td><td><span class="pill ${chC[o.channel]||'pill-gray'}">${o.channel}</span></td><td style="font-size:11px">${sp?sp.name:'—'}</td><td>${o.items.length}</td><td><strong>${fmt(o.total)}</strong></td><td><span class="pill ${stPill(o.status)}">${o.status}</span></td><td style="font-size:10px;color:var(--muted)">${fmtDate(o.date)}</td><td><div style="display:flex;gap:3px">${o.status==='pending'?`<button class="btn btn-green btn-sm" onclick="completeOrder('${o.id}')">✓</button>`:''}<button class="btn btn-ghost btn-sm" onclick="showInvoice('${o.id}')">Invoice</button>${o.status!=='cancelled'?`<button class="btn btn-cancel btn-sm" onclick="requestCancel('${o.id}')">🔐</button>`:''}</div></td></tr>`;}).join('')||'<tr><td colspan="9"><div class="empty"><div class="empty-icon">📋</div><p>No orders.</p></div></td></tr>';
+}
+function completeOrder(id){const o=orders.find(x=>x.id===id);if(!o||o.status!=='pending')return;if(!confirm(`Mark #${o.id} as COMPLETED? Stock will be deducted.`))return;o.items.filter(i=>!i.type).forEach(item=>{const p=products.find(x=>x.id===item.productId);if(p)p.stock=Math.max(0,p.stock-item.qty);});o.status='completed';o.completedAt=new Date().toISOString();save();renderOrders();updateBadge();renderDashboard();toast('Order completed ✓','✅');}
+
+let pendingCancelId=null,pinEntry='';
+function requestCancel(id){pendingCancelId=id;pinEntry='';renderPinDots();document.getElementById('pin-err').textContent='';document.getElementById('pin-order-id').textContent='#'+id;document.getElementById('pin-overlay').classList.add('open');}
+function closePinOverlay(){document.getElementById('pin-overlay').classList.remove('open');pendingCancelId=null;pinEntry='';}
+function renderPinDots(){const d=document.getElementById('pin-dots');d.innerHTML=[0,1,2,3].map(i=>`<div class="pin-dot ${i<pinEntry.length?'filled':''}"></div>`).join('');}
+function pinKey(k){if(pinEntry.length>=4)return;pinEntry+=k;renderPinDots();if(pinEntry.length===4)pinSubmit();}
+function pinBack(){pinEntry=pinEntry.slice(0,-1);renderPinDots();}
+function pinClear(){pinEntry='';renderPinDots();}
+function pinSubmit(){if(pinEntry===adminPin){const o=orders.find(x=>x.id===pendingCancelId);if(o){if(o.status==='completed')o.items.filter(i=>!i.type).forEach(item=>{const p=products.find(x=>x.id===item.productId);if(p)p.stock+=item.qty;});o.status='cancelled';o.cancelledAt=new Date().toISOString();save();renderOrders();updateBadge();renderDashboard();closePinOverlay();toast('Order #'+o.id+' cancelled','🔐');}}else{document.getElementById('pin-err').textContent='Incorrect PIN. Try again.';pinEntry='';renderPinDots();}}
+
+// ── NEW SALE ───────────────────────────────────────────────────────────────
+let saleRows=[];
+function initSale(){saleRows=[];populateSPSelect();populateClientSelect();['s-customer-manual','s-notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('s-customer-select').value='';document.getElementById('s-channel').value='Walk-In';document.getElementById('s-status').value='completed';renderSaleRows();}
+function clearSale(){initSale();}
+function onCustomerSelect(val){if(val){document.getElementById('s-customer-manual').value='';document.getElementById('s-channel').value='System Client';}}
+function populateClientSelect(){const sel=document.getElementById('s-customer-select');sel.innerHTML='<option value="">— Select client —</option>'+clients.map(c=>`<option value="${c.id}">${c.name}${c.phone?' ('+c.phone+')':''}</option>`).join('');}
+function addSaleRow(type='product',presetSvcId=null){
+  if(type==='service'){const svc=presetSvcId?SERVICE_DEFS.find(s=>s.id===presetSvcId):SERVICE_DEFS[0];saleRows.push({type:'service',serviceId:svc.id,name:svc.name,desc:'',qty:1,price:0});}
+  else{if(!products.length){toast('Add products first','⚠️');return;}saleRows.push({type:'product',productId:products[0].id,size:'',qty:1});}
+  renderSaleRows();
+}
+function renderSaleRows(){
+  const wrap=document.getElementById('sale-items-wrap');
+  if(!saleRows.length){wrap.innerHTML='<div class="empty"><div class="empty-icon">⚡</div><p>Add products or services.</p></div>';updateSummary();return;}
+  wrap.innerHTML=saleRows.map((row,i)=>{
+    if(row.type==='service'){return`<div class="sale-item-row is-service"><div style="flex:1.3"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--svc);margin-bottom:2px">SERVICE</div><select class="form-select" style="font-size:11.5px" onchange="updateRow(${i},'serviceId',this.value)">${SERVICE_DEFS.map(s=>`<option value="${s.id}" ${s.id===row.serviceId?'selected':''}>${s.icon} ${s.name}</option>`).join('')}</select></div><div style="flex:1.6"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">DESCRIPTION</div><input class="form-input" placeholder="e.g. 20 jerseys, back" value="${row.desc||''}" style="font-size:11.5px" onchange="updateRow(${i},'desc',this.value)"></div><div style="width:54px"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">QTY</div><input type="number" class="form-input" value="${row.qty||1}" min="1" style="font-size:12px" onchange="updateRow(${i},'qty',parseInt(this.value)||1)"></div><div style="width:115px"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">UNIT PRICE (UGX)</div><input type="number" class="form-input" value="${row.price||0}" min="0" step="500" style="font-size:12px" onchange="updateRow(${i},'price',parseFloat(this.value)||0)"></div><div style="text-align:right;min-width:75px"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">TOTAL</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--svc);font-weight:600">${fmt((row.price||0)*(row.qty||1))}</div></div><button class="btn btn-danger btn-sm" onclick="removeRow(${i})" style="margin-top:13px">✕</button></div>`;}
+    const p=products.find(x=>x.id===row.productId)||products[0];
+    return`<div class="sale-item-row"><div style="flex:2"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">PRODUCT</div><select class="form-select" style="font-size:11.5px" onchange="updateRow(${i},'productId',this.value)">${products.map(pr=>`<option value="${pr.id}" ${pr.id===row.productId?'selected':''}>${pr.name} — ${fmt(pr.price)}</option>`).join('')}</select></div><div style="width:70px"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">SIZE</div><select class="form-select" style="font-size:11.5px" onchange="updateRow(${i},'size',this.value)"><option value="">Any</option>${(p?.sizes||[]).map(s=>`<option ${s===row.size?'selected':''}>${s}</option>`).join('')}</select></div><div style="width:54px"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">QTY</div><input type="number" class="form-input" value="${row.qty}" min="1" style="font-size:12px" onchange="updateRow(${i},'qty',parseInt(this.value)||1)"></div><div style="text-align:right;min-width:83px"><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:2px">SUBTOTAL</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--gold);font-weight:600">${fmt((p?.price||0)*row.qty)}</div></div><button class="btn btn-danger btn-sm" onclick="removeRow(${i})" style="margin-top:13px">✕</button></div>`;
+  }).join('');
+  updateSummary();
+}
+function updateRow(i,k,v){const row=saleRows[i];if(row.type==='service'){if(k==='serviceId'){const svc=SERVICE_DEFS.find(s=>s.id===v);row.serviceId=v;row.name=svc.name;}else if(k==='price')row.price=v;else if(k==='qty')row.qty=Math.max(1,parseInt(v)||1);else row[k]=v;}else{if(k==='productId'){row.productId=v;row.size='';}else if(k==='qty')row.qty=Math.max(1,v);else row[k]=v;}renderSaleRows();}
+function removeRow(i){saleRows.splice(i,1);renderSaleRows();}
+function updateSummary(){const lEl=document.getElementById('summary-lines'),tEl=document.getElementById('summary-total');if(!saleRows.length){lEl.innerHTML='';tEl.textContent='UGX 0';return;}let total=0;lEl.innerHTML=saleRows.map(row=>{let sub=0,lbl='';if(row.type==='service'){sub=(row.price||0)*(row.qty||1);lbl=`🎨 ${row.name} ×${row.qty||1}`;}else{const p=products.find(x=>x.id===row.productId);sub=(p?.price||0)*row.qty;lbl=`${p?.name||'?'} ×${row.qty}`;}total+=sub;return`<div class="summary-line"><span style="font-size:10.5px">${lbl}</span><span>${fmt(sub)}</span></div>`;}).join('');tEl.textContent=fmt(total);}
+function getCustomerName(){const sel=document.getElementById('s-customer-select').value;if(sel){const c=clients.find(x=>x.id===sel);if(c)return c.name;}return document.getElementById('s-customer-manual').value.trim()||'Walk-in';}
+function recordSale(){if(!saleRows.length){toast('Add items first','⚠️');return;}const status=document.getElementById('s-status').value;for(const row of saleRows){if(row.type==='service'){if(!(row.price>0)){toast(`Enter price for ${row.name}`,'⚠️');return;}continue;}const p=products.find(x=>x.id===row.productId);if(!p)continue;if(status==='completed'&&row.qty>p.stock){toast(`Not enough stock: "${p.name}" (${p.stock} left)`,'⚠️');return;}}const customer=getCustomerName();const clientId=document.getElementById('s-customer-select').value||null;const items=saleRows.map(row=>{if(row.type==='service')return{type:'service',serviceId:row.serviceId,name:row.name,desc:row.desc||'',qty:row.qty||1,price:row.price};const p=products.find(x=>x.id===row.productId);return{productId:p.id,name:p.name,price:p.price,cost:p.cost||0,size:row.size,qty:row.qty};});const total=items.reduce((a,i)=>a+(i.type==='service'?i.price*(i.qty||1):i.price*i.qty),0);if(status==='completed')items.filter(i=>!i.type).forEach(item=>{const p=products.find(x=>x.id===item.productId);if(p)p.stock-=item.qty;});orders.push({id:uid(),customer,clientId,channel:document.getElementById('s-channel').value,salesperson:document.getElementById('s-sp').value,status,notes:document.getElementById('s-notes').value.trim(),items,total,date:new Date().toISOString()});save();updateBadge();toast('Sale recorded!','✅');nav('orders',null);}
+
+// ── CLIENTS ────────────────────────────────────────────────────────────────
+let editingClientId=null;
+function renderClients(){
+  const done=orders.filter(o=>o.status==='completed');
+  document.getElementById('crm-total').textContent=clients.length;
+  document.getElementById('crm-repeat').textContent=clients.filter(c=>done.filter(o=>o.clientId===c.id).length>1).length;
+  document.getElementById('crm-orders').textContent=orders.length;
+  const topC=clients.map(c=>({c,rev:done.filter(o=>o.clientId===c.id).reduce((a,o)=>a+o.total,0)})).sort((a,b)=>b.rev-a.rev)[0];
+  document.getElementById('crm-top-rev').textContent=topC?fmtS(topC.rev):'UGX 0';
+  document.getElementById('crm-cards').innerHTML=clients.length?clients.slice(0,6).map(c=>{const ords=done.filter(o=>o.clientId===c.id);const rev=ords.reduce((a,o)=>a+o.total,0);return`<div class="crm-card"><div class="crm-avatar">${initials(c.name)}</div><div style="font-weight:600;font-size:12.5px">${c.name}</div><span class="pill pill-crm" style="margin-top:3px">${c.type}</span>${c.phone?`<div style="font-size:10px;color:var(--muted);margin-top:4px">📞 ${c.phone}</div>`:''}<div style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-top:5px">${ords.length} orders · ${fmtS(rev)}</div><div style="display:flex;gap:4px;margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="openClientModal('${c.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteClient('${c.id}')">✕</button></div></div>`;}).join(''):'<div style="grid-column:1/-1"><div class="empty"><div class="empty-icon">🏢</div><p>No clients yet.</p></div></div>';
+  document.getElementById('crm-table').innerHTML=clients.length?clients.map(c=>{const ords=done.filter(o=>o.clientId===c.id);const rev=ords.reduce((a,o)=>a+o.total,0);const last=ords.length?fmtDate(ords[ords.length-1].date):'—';return`<tr><td><div style="display:flex;align-items:center;gap:7px"><div class="crm-avatar" style="width:30px;height:30px;font-size:11px;margin:0;flex-shrink:0">${initials(c.name)}</div><strong>${c.name}</strong></div></td><td><span class="pill pill-crm">${c.type}</span></td><td style="font-size:11px">${c.phone||'—'}</td><td><strong>${ords.length}</strong></td><td><strong>${fmt(rev)}</strong></td><td style="font-size:10px;color:var(--muted)">${last}</td><td><div style="display:flex;gap:3px"><button class="btn btn-ghost btn-sm" onclick="openClientModal('${c.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteClient('${c.id}')">✕</button></div></td></tr>`;}).join(''):'<tr><td colspan="7"><div class="empty"><p>No clients.</p></div></td></tr>';
+}
+function openClientModal(id=null){editingClientId=id;document.getElementById('client-modal-title').textContent=id?'Edit Client':'🏢 Add Client';if(id){const c=clients.find(x=>x.id===id);document.getElementById('cl-name').value=c.name;document.getElementById('cl-type').value=c.type;document.getElementById('cl-phone').value=c.phone||'';document.getElementById('cl-email').value=c.email||'';document.getElementById('cl-address').value=c.address||'';document.getElementById('cl-notes').value=c.notes||'';}else{['cl-name','cl-phone','cl-email','cl-address','cl-notes'].forEach(i=>document.getElementById(i).value='');document.getElementById('cl-type').value='Business';}document.getElementById('client-overlay').classList.add('open');}
+function closeClientModal(){document.getElementById('client-overlay').classList.remove('open');editingClientId=null;}
+function saveClient(){const name=document.getElementById('cl-name').value.trim();if(!name){toast('Enter name','⚠️');return;}const d={name,type:document.getElementById('cl-type').value,phone:document.getElementById('cl-phone').value.trim(),email:document.getElementById('cl-email').value.trim(),address:document.getElementById('cl-address').value.trim(),notes:document.getElementById('cl-notes').value.trim()};if(editingClientId){const i=clients.findIndex(x=>x.id===editingClientId);clients[i]={...clients[i],...d};toast('Updated','✏️');}else{clients.push({id:uid(),...d});toast('Client added','🏢');}save();closeClientModal();if(document.querySelector('.page.active')?.id==='page-clients')renderClients();populateClientSelect();}
+function deleteClient(id){if(!confirm('Remove?'))return;clients=clients.filter(c=>c.id!==id);save();renderClients();populateClientSelect();}
+
+// ── EXPENSES ───────────────────────────────────────────────────────────────
+let expFilter='all';
+function setExpFilter(f,el){expFilter=f;document.querySelectorAll('#exp-type-tabs .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderExpenses();}
+function renderExpenses(){
+  const mExp=expenses.filter(e=>thisMonth(e.date));
+  const mCon=conPurchases.filter(p=>thisMonth(p.date)).reduce((a,p)=>a+p.cost,0);
+  const mRestock=mExp.filter(e=>e.isRestock).reduce((a,e)=>a+e.amount,0);
+  const mExpOnly=mExp.filter(e=>!e.isRestock).reduce((a,e)=>a+e.amount,0);
+  const yAll=expenses.filter(e=>thisYear(e.date)).reduce((a,e)=>a+e.amount,0)+conPurchases.filter(p=>thisYear(p.date)).reduce((a,p)=>a+p.cost,0)+repayments.filter(r=>thisYear(r.date)).reduce((a,r)=>a+r.amount,0);
+  document.getElementById('exp-month').textContent=fmtS(mExpOnly);
+  document.getElementById('exp-restock-month').textContent=fmtS(mRestock);
+  document.getElementById('exp-con-month').textContent=fmtS(mCon);
+  document.getElementById('exp-year').textContent=fmtS(yAll);
+  const list=expenses.filter(e=>expFilter==='all'||e.type===expFilter);
+  document.getElementById('expenses-body').innerHTML=[...list].reverse().map(e=>`<tr><td><strong>${e.category}</strong></td><td><span style="padding:2px 6px;border-radius:4px;font-size:10px;font-family:'IBM Plex Mono',monospace;background:${e.isRestock?'rgba(211,84,0,0.1)':e.type==='fixed'?'rgba(30,100,220,0.1)':'rgba(211,84,0,0.08)'};color:${e.isRestock?'var(--cap)':e.type==='fixed'?'#1e64dc':'#d35400'}">${e.isRestock?'restock':e.type}</span></td><td style="color:var(--exp);font-weight:600">${fmt(e.amount)}</td><td style="font-size:11px;color:var(--muted)">${e.note||'—'}</td><td style="font-size:10px;color:var(--muted)">${fmtDate(e.date)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteExpense('${e.id}')">✕</button></td></tr>`).join('')||'<tr><td colspan="6"><div class="empty"><div class="empty-icon">💸</div><p>No expenses.</p></div></td></tr>';
+  const mCat={};mExp.forEach(e=>{const k=e.isRestock?'Restock':e.category;mCat[k]=(mCat[k]||0)+e.amount;});
+  if(mCon>0)mCat['Consumables']=(mCat['Consumables']||0)+mCon;
+  const maxC=Math.max(...Object.values(mCat),1);
+  document.getElementById('exp-cat-chart').innerHTML=Object.entries(mCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="display:flex;align-items:center;gap:7px;font-size:11.5px;margin-bottom:7px"><span style="width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c}</span><div style="flex:1;height:5px;background:var(--bg2);border-radius:3px;overflow:hidden"><div style="width:${Math.round(v/maxC*100)}%;height:100%;background:var(--exp);border-radius:3px"></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);width:50px;text-align:right">${fmtS(v)}</span></div>`).join('')||'<div class="empty"><p>No data this month.</p></div>';
+  const html=EXP_CATS.map(c=>{const bgt=budgets[c]||0;const act=mExp.filter(e=>e.category===c).reduce((a,e)=>a+e.amount,0);if(!bgt&&!act)return'';const pct=bgt?Math.min(Math.round(act/bgt*100),100):100;const over=bgt&&act>bgt;return`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px"><span style="font-weight:500">${c}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:${over?'var(--exp)':'var(--muted)'}"><span style="color:var(--ink)">${fmtS(act)}</span>${bgt?' / '+fmtS(bgt):''}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${bgt?pct:0}%;background:${over?'var(--exp)':pct>75?'var(--gold)':'var(--con)'}"></div></div></div>`;}).join('');
+  document.getElementById('budget-overview').innerHTML=html||'<div class="empty"><p>Set budgets to track spending.</p></div>';
+}
+function openExpModal(){document.getElementById('exp-date').value=new Date().toISOString().slice(0,10);document.getElementById('exp-amount').value='';document.getElementById('exp-note').value='';document.getElementById('exp-overlay').classList.add('open');}
+function closeExpModal(){document.getElementById('exp-overlay').classList.remove('open');}
+function saveExpense(){const category=document.getElementById('exp-cat').value,type=document.getElementById('exp-type').value,amount=parseFloat(document.getElementById('exp-amount').value),date=document.getElementById('exp-date').value;if(!amount||isNaN(amount)||!date){toast('Enter amount & date','⚠️');return;}expenses.push({id:uid(),category,type,amount,note:document.getElementById('exp-note').value.trim(),date});save();closeExpModal();renderExpenses();toast('Recorded','💸');}
+function deleteExpense(id){if(!confirm('Delete?'))return;expenses=expenses.filter(e=>e.id!==id);save();renderExpenses();}
+function openBudgetModal(){document.getElementById('budget-form-fields').innerHTML=EXP_CATS.map(c=>`<div class="form-group"><label class="form-label">${c} (UGX/month)</label><input class="form-input" type="number" id="bgt-${c.replace(/\W/g,'_')}" value="${budgets[c]||''}" placeholder="0" min="0" step="500"></div>`).join('');document.getElementById('budget-overlay').classList.add('open');}
+function closeBudgetModal(){document.getElementById('budget-overlay').classList.remove('open');}
+function saveBudgets(){EXP_CATS.forEach(c=>{const v=parseFloat(document.getElementById('bgt-'+c.replace(/\W/g,'_')).value);if(!isNaN(v)&&v>0)budgets[c]=v;else delete budgets[c];});save();closeBudgetModal();renderExpenses();toast('Saved','✅');}
+
+// ── CONSUMABLES ────────────────────────────────────────────────────────────
+function renderConsumables(){
+  const mPur=conPurchases.filter(p=>thisMonth(p.date));
+  const lowC=CONSUMABLES.filter(c=>(conStock[c.id]||0)<=getConMin(c.id));
+  document.getElementById('con-low').textContent=lowC.length;
+  document.getElementById('con-spent').textContent=fmtS(mPur.reduce((a,p)=>a+p.cost,0));
+  document.getElementById('con-purchases').textContent=conPurchases.length;
+  document.getElementById('consumables-stock-body').innerHTML=CONSUMABLES.map(c=>{const s=conStock[c.id]||0,m=getConMin(c.id);const[cls,lbl]=s===0?['pill-red','Out']:s<=m?['pill-orange','Low']:['pill-green','OK'];return`<tr><td><strong>${c.name}</strong></td><td style="font-size:10px;color:var(--muted)">${c.unit}</td><td><strong>${s}</strong> ${c.unit}</td><td style="color:var(--muted)">${m}</td><td><span class="pill ${cls}">${lbl}</span></td></tr>`;}).join('');
+  document.getElementById('consumables-purchase-body').innerHTML=[...conPurchases].reverse().map(p=>{const c=CONSUMABLES.find(x=>x.id===p.itemId);return`<tr><td><strong>${c?c.name:p.itemId}</strong></td><td>${p.qty} ${c?c.unit:''}</td><td style="color:var(--con);font-weight:600">${fmt(p.cost)}</td><td style="font-size:11px;color:var(--muted)">${p.note||'—'}</td><td style="font-size:10px;color:var(--muted)">${fmtDate(p.date)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteConPurchase('${p.id}')">✕</button></td></tr>`;}).join('')||'<tr><td colspan="6"><div class="empty"><div class="empty-icon">🧴</div><p>No purchases.</p></div></td></tr>';
+}
+function openConStockModal(){document.getElementById('con-stock-fields').innerHTML=CONSUMABLES.map(c=>`<div style="display:grid;grid-template-columns:160px 1fr;align-items:center;gap:9px;margin-bottom:8px"><div style="font-size:12.5px;font-weight:500">${c.name} <span style="font-size:10px;color:var(--muted)">(${c.unit})</span></div><input class="form-input" type="number" id="cst-${c.id}" value="${conStock[c.id]||0}" min="0"></div>`).join('');document.getElementById('con-stock-overlay').classList.add('open');}
+function closeConStockModal(){document.getElementById('con-stock-overlay').classList.remove('open');}
+function saveConStock(){CONSUMABLES.forEach(c=>{const v=parseInt(document.getElementById('cst-'+c.id).value);if(!isNaN(v))conStock[c.id]=Math.max(0,v);});save();closeConStockModal();renderConsumables();renderDashboard();toast('Updated','🧴');}
+function openConPurchaseModal(){document.getElementById('con-pur-item').innerHTML=CONSUMABLES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');document.getElementById('con-pur-qty').value=1;document.getElementById('con-pur-cost').value='';document.getElementById('con-pur-note').value='';document.getElementById('con-pur-date').value=new Date().toISOString().slice(0,10);document.getElementById('con-purchase-overlay').classList.add('open');}
+function closeConPurchaseModal(){document.getElementById('con-purchase-overlay').classList.remove('open');}
+function saveConPurchase(){const itemId=document.getElementById('con-pur-item').value,qty=parseInt(document.getElementById('con-pur-qty').value)||1,cost=parseFloat(document.getElementById('con-pur-cost').value),date=document.getElementById('con-pur-date').value;if(isNaN(cost)||!date){toast('Enter cost & date','⚠️');return;}conPurchases.push({id:uid(),itemId,qty,cost,note:document.getElementById('con-pur-note').value.trim(),date});conStock[itemId]=(conStock[itemId]||0)+qty;save();closeConPurchaseModal();renderConsumables();renderDashboard();toast('Logged','🧴');}
+function deleteConPurchase(id){if(!confirm('Delete?'))return;conPurchases=conPurchases.filter(p=>p.id!==id);save();renderConsumables();}
+
+// ── CAPITAL & LOANS ────────────────────────────────────────────────────────
+function renderCapital(){
+  const totInj=capitals.reduce((a,c)=>a+c.amount,0);
+  const totRep=repayments.reduce((a,r)=>a+r.amount,0);
+  const totOut=capitals.filter(c=>c.isLoan).reduce((a,c)=>a+capOutstanding(c.id),0);
+  const mRep=repayments.filter(r=>thisMonth(r.date)).reduce((a,r)=>a+r.amount,0);
+  const active=capitals.filter(c=>c.isLoan&&capOutstanding(c.id)>0).length;
+  document.getElementById('cap-injected').textContent=fmtS(totInj);
+  document.getElementById('cap-repaid').textContent=fmtS(totRep);
+  document.getElementById('cap-outstanding').textContent=fmtS(totOut);
+  document.getElementById('cap-month').textContent=fmtS(mRep);
+  document.getElementById('cap-active').textContent=active;
+
+  // capital cards
+  document.getElementById('capital-cards').innerHTML=capitals.length?capitals.map(c=>{
+    const rep=capRepaidFor(c.id);const out=capOutstanding(c.id);
+    const pct=c.isLoan?Math.min(Math.round(rep/c.amount*100),100):100;
+    return`<div class="cap-card ${c.source}">
+      <div class="cap-source-icon">${CAP_ICONS[c.source]||'💰'}</div>
+      <div class="cap-name">${c.label}</div>
+      <div style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:4px">${CAP_LABELS[c.source]||c.source} · ${fmtDate(c.date)}</div>
+      <div class="cap-amount">${fmt(c.amount)}</div>
+      ${c.purpose?`<div style="font-size:10.5px;color:var(--muted);margin-bottom:6px">📌 ${c.purpose}</div>`:''}
+      ${c.isLoan?`<div class="cap-progress"><div class="cap-progress-fill" style="width:${pct}%;background:${out===0?'var(--con)':'var(--cap)'}"></div></div>
+      <div class="cap-meta">${pct}% repaid · <span style="color:${out>0?'var(--exp)':'var(--con)'}">${fmt(out)} remaining</span></div>
+      ${c.interest?`<div class="cap-meta">Interest: ${c.interest}% p.a.</div>`:''}`:
+      `<div class="cap-meta" style="color:var(--con)">✅ Non-repayable equity</div>`}
+      <div style="display:flex;gap:4px;margin-top:9px">
+        <button class="btn btn-ghost btn-sm" onclick="deleteCapital('${c.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join(''):'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🏦</div><p>No capital injections recorded.</p></div>';
+
+  // repayment log
+  document.getElementById('repayment-body').innerHTML=repayments.length?[...repayments].reverse().map(r=>{const c=capitals.find(x=>x.id===r.capitalId);return`<tr><td><strong>${c?c.label:'Unknown'}</strong><br><span style="font-size:10px;color:var(--muted)">${c?CAP_LABELS[c.source]:'—'}</span></td><td style="color:var(--con);font-weight:600">${fmt(r.amount)}</td><td style="font-size:11px;color:var(--muted)">${r.note||'—'}</td><td style="font-size:10px;color:var(--muted)">${fmtDate(r.date)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteRepayment('${r.id}')">✕</button></td></tr>`;}).join(''):'<tr><td colspan="5"><div class="empty"><p>No repayments recorded yet.</p></div></td></tr>';
+
+  // repayment progress per loan
+  document.getElementById('repayment-progress').innerHTML=capitals.filter(c=>c.isLoan).length?capitals.filter(c=>c.isLoan).map(c=>{const rep=capRepaidFor(c.id);const out=capOutstanding(c.id);const pct=Math.min(Math.round(rep/c.amount*100),100);return`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:600">${c.label}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:${out>0?'var(--exp)':'var(--con)'}"><span style="color:var(--ink)">${fmtS(rep)}</span> / ${fmtS(c.amount)}</span></div><div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:${pct}%;background:${out===0?'var(--con)':pct>50?'var(--gold)':'var(--cap)'}"></div></div><div style="font-size:10px;color:var(--muted);margin-top:3px">${pct}% repaid · ${out>0?fmt(out)+' outstanding':'Fully repaid ✅'}</div></div>`;}).join(''):'<div class="empty"><p>No loans to track.</p></div>';
+}
+
+let editingCapId=null;
+function openCapModal(){
+  editingCapId=null;
+  document.getElementById('cap-modal-title').textContent='🏦 Add Capital Injection';
+  ['cap-label','cap-purpose','cap-notes'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('cap-source').value='bank';
+  document.getElementById('cap-amount').value='';
+  document.getElementById('cap-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('cap-is-loan').value='yes';
+  document.getElementById('cap-interest').value='';
+  document.getElementById('cap-overlay').classList.add('open');
+}
+function closeCapModal(){document.getElementById('cap-overlay').classList.remove('open');}
+function saveCapital(){
+  const label=document.getElementById('cap-label').value.trim();
+  const amount=parseFloat(document.getElementById('cap-amount').value);
+  const date=document.getElementById('cap-date').value;
+  if(!label||isNaN(amount)||amount<=0||!date){toast('Fill label, amount & date','⚠️');return;}
+  const cap={id:uid(),label,source:document.getElementById('cap-source').value,amount,date,isLoan:document.getElementById('cap-is-loan').value==='yes',interest:parseFloat(document.getElementById('cap-interest').value)||0,purpose:document.getElementById('cap-purpose').value.trim(),notes:document.getElementById('cap-notes').value.trim()};
+  capitals.push(cap);
+  save();closeCapModal();renderCapital();renderDashboard();toast('Capital injection recorded','🏦');
+}
+function deleteCapital(id){if(!confirm('Delete this capital record? Repayments linked to it will still exist.'))return;capitals=capitals.filter(c=>c.id!==id);save();renderCapital();}
+
+function openRepayModal(){
+  const loans=capitals.filter(c=>c.isLoan&&capOutstanding(c.id)>0);
+  if(!loans.length){toast('No outstanding loans to repay','⚠️');return;}
+  document.getElementById('repay-source').innerHTML=loans.map(c=>`<option value="${c.id}">${c.label} (${fmt(capOutstanding(c.id))} remaining)</option>`).join('');
+  document.getElementById('repay-amount').value='';
+  document.getElementById('repay-note').value='';
+  document.getElementById('repay-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('repay-overlay').classList.add('open');
+}
+function closeRepayModal(){document.getElementById('repay-overlay').classList.remove('open');}
+function saveRepayment(){
+  const capitalId=document.getElementById('repay-source').value;
+  const amount=parseFloat(document.getElementById('repay-amount').value);
+  const date=document.getElementById('repay-date').value;
+  if(!capitalId||isNaN(amount)||amount<=0||!date){toast('Fill all fields','⚠️');return;}
+  const c=capitals.find(x=>x.id===capitalId);
+  const out=capOutstanding(capitalId);
+  if(amount>out){toast(`Amount exceeds outstanding balance of ${fmt(out)}`,'⚠️');return;}
+  repayments.push({id:uid(),capitalId,amount,date,from:document.getElementById('repay-from').value,note:document.getElementById('repay-note').value.trim()});
+  // Also record as an expense so it shows in cost breakdown
+  expenses.push({id:uid(),category:`Loan Repayment — ${c.label}`,type:'variable',amount,note:'Loan installment',date,isRepayment:true});
+  save();closeRepayModal();renderCapital();renderExpenses();renderDashboard();toast('Repayment recorded','✅');
+}
+function deleteRepayment(id){if(!confirm('Delete repayment record?'))return;repayments=repayments.filter(r=>r.id!==id);save();renderCapital();toast('Deleted','🗑️');}
+
+// ── INVOICE ────────────────────────────────────────────────────────────────
+function showInvoice(id){
+  const o=orders.find(x=>x.id===id);const sp=salespersons.find(s=>s.id===o.salesperson);
+  const rows=o.items.map(i=>{const isS=i.type==='service';const lt=isS?(i.price||0)*(i.qty||1):(i.price||0)*i.qty;return`<tr><td style="padding:8px 10px;border-bottom:1px solid #eee">${isS?'<span style="color:#6d3fc0;font-size:9px;font-family:monospace">[SVC] </span>':''}${i.name}${isS&&i.desc?`<br><span style="font-size:10px;color:#888">${i.desc}</span>`:''}</td><td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:center">${isS?(i.qty||1):i.qty}</td><td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right">${fmt(i.price)}</td><td style="padding:8px 10px;border-bottom:1px solid #eee;text-align:right"><strong>${fmt(lt)}</strong></td></tr>`;}).join('');
+  document.getElementById('invoice-content').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-bottom:13px;border-bottom:3px solid #D4A017"><div style="display:flex;align-items:center;gap:10px"><div style="width:46px;height:46px;background:#D4A017;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg></div><div><div style="font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;letter-spacing:2px">ATVB CREATIONS</div><div style="font-size:9px;color:#888;font-style:italic">"Simply the very Best"</div><div style="font-size:9.5px;color:#888;margin-top:1px">📍 Kireka Business Center, Shop No. 6, Uganda</div></div></div><div style="text-align:right"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:#D4A017">INVOICE #${o.id}</div><div style="font-size:11px;color:#888;margin-top:2px">${fmtDate(o.date)}</div><span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:4px;font-size:10px;background:${o.status==='completed'?'rgba(26,122,58,0.1)':o.status==='cancelled'?'rgba(127,140,141,0.15)':'rgba(212,160,23,0.1)'};color:${o.status==='completed'?'#1a7a3a':o.status==='cancelled'?'#5d6d7e':'#8a6300'}">${o.status.toUpperCase()}</span></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px;padding:11px;background:#f7f6f2;border-radius:8px"><div><div style="font-size:9px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Bill To</div><div style="font-weight:600">${o.customer}</div><div style="font-size:11px;color:#888">${o.channel}</div>${o.notes?`<div style="font-size:11px;color:#888;font-style:italic;margin-top:2px">${o.notes}</div>`:''}</div><div><div style="font-size:9px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Served By</div><div style="font-weight:600">${sp?sp.name:'—'}</div><div style="font-size:11px;color:#888">Currency: UGX</div></div></div><table style="width:100%;border-collapse:collapse;margin-bottom:11px"><thead><tr style="background:#0f0f0f"><th style="padding:8px 10px;text-align:left;color:#D4A017;font-size:9px;letter-spacing:1.5px">ITEM</th><th style="padding:8px 10px;text-align:center;color:#fff;font-size:9px;letter-spacing:1.5px">QTY</th><th style="padding:8px 10px;text-align:right;color:#fff;font-size:9px;letter-spacing:1.5px">UNIT (UGX)</th><th style="padding:8px 10px;text-align:right;color:#fff;font-size:9px;letter-spacing:1.5px">TOTAL (UGX)</th></tr></thead><tbody>${rows}<tr style="background:#f7f6f2"><td colspan="2" style="padding:10px"></td><td style="padding:10px;text-align:right;font-size:10px;color:#888">TOTAL</td><td style="padding:10px;text-align:right;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:#D4A017">${fmt(o.total)}</td></tr></tbody></table><div style="text-align:center;font-size:10.5px;color:#aaa;padding-top:8px;border-top:1px solid #eee">Thank you for choosing ATVB Creations! · Kireka Business Center, Shop No. 6 · Uganda</div>`;
+  document.getElementById('invoice-overlay').classList.add('open');
+}
+function closeInvoice(){document.getElementById('invoice-overlay').classList.remove('open');}
+
+// ── SALESPERSONS ───────────────────────────────────────────────────────────
+let editingSPId=null;
+function openSPModal(id=null){editingSPId=id;document.getElementById('sp-modal-title').textContent=id?'Edit':'Add Salesperson';if(id){const sp=salespersons.find(x=>x.id===id);document.getElementById('sp-name').value=sp.name;document.getElementById('sp-phone').value=sp.phone||'';}else{document.getElementById('sp-name').value='';document.getElementById('sp-phone').value='';}document.getElementById('sp-overlay').classList.add('open');}
+function closeSPModal(){document.getElementById('sp-overlay').classList.remove('open');editingSPId=null;}
+function saveSP(){const name=document.getElementById('sp-name').value.trim();if(!name){toast('Enter name','⚠️');return;}const d={name,phone:document.getElementById('sp-phone').value.trim()};if(editingSPId){const i=salespersons.findIndex(s=>s.id===editingSPId);salespersons[i]={...salespersons[i],...d};}else{salespersons.push({id:uid(),...d});}save();closeSPModal();renderSP();populateSPSelect();toast('Saved','👤');}
+function deleteSP(id){if(!confirm('Remove?'))return;salespersons=salespersons.filter(s=>s.id!==id);save();renderSP();populateSPSelect();}
+function renderSP(){
+  const done=orders.filter(o=>o.status==='completed');
+  if(!salespersons.length){document.getElementById('sp-cards').innerHTML='<div style="grid-column:1/-1"><div class="empty"><div class="empty-icon">👤</div><p>No salespersons yet.</p></div></div>';document.getElementById('sp-table').innerHTML='';return;}
+  document.getElementById('sp-cards').innerHTML=salespersons.map(sp=>{const spo=done.filter(o=>o.salesperson===sp.id);const rev=spo.reduce((a,o)=>a+o.total,0);return`<div class="sp-card"><div class="sp-avatar">${initials(sp.name)}</div><div style="font-weight:600;font-size:12.5px">${sp.name}</div>${sp.phone?`<div style="font-size:10px;color:var(--muted);margin-top:2px">${sp.phone}</div>`:''}<div style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-top:4px">${spo.length} sales · ${fmtS(rev)}</div><div style="display:flex;gap:4px;justify-content:center;margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="openSPModal('${sp.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteSP('${sp.id}')">✕</button></div></div>`;}).join('');
+  document.getElementById('sp-table').innerHTML=salespersons.map(sp=>{const spo=done.filter(o=>o.salesperson===sp.id);const rev=spo.reduce((a,o)=>a+o.total,0);const avg=spo.length?Math.round(rev/spo.length):0;const pm={};spo.forEach(o=>o.items.filter(i=>!i.type).forEach(i=>{pm[i.name]=(pm[i.name]||0)+i.qty;}));const best=Object.entries(pm).sort((a,b)=>b[1]-a[1])[0];return`<tr><td><div style="display:flex;align-items:center;gap:7px"><div style="width:27px;height:27px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;color:#000">${initials(sp.name)}</div><strong>${sp.name}</strong></div></td><td><strong>${spo.length}</strong></td><td><strong>${fmt(rev)}</strong></td><td>${fmt(avg)}</td><td>${spo.filter(o=>o.channel==='Walk-In').length}</td><td>${spo.filter(o=>o.channel==='System Client').length}</td><td>${spo.filter(o=>o.channel==='Online').length}</td><td style="font-size:11px;color:var(--muted)">${best?best[0]+' ('+best[1]+'×)':'—'}</td></tr>`;}).join('');
+}
+function populateSPSelect(){const sel=document.getElementById('s-sp');sel.innerHTML='<option value="">— Select —</option>'+salespersons.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');}
+
+// ── ANALYTICS ──────────────────────────────────────────────────────────────
+function renderAnalytics(){
+  const done=orders.filter(o=>o.status==='completed');
+  const totRev=done.reduce((a,o)=>a+o.total,0);
+  const totCosts=allCostsTotal();
+  const net=totRev-totCosts;
+  const totUnits=done.reduce((a,o)=>a+o.items.filter(i=>!i.type).reduce((b,i)=>b+i.qty,0),0);
+  document.getElementById('a-rev').textContent=fmt(totRev);
+  document.getElementById('a-exp').textContent=fmt(totCosts);
+  const nEl=document.getElementById('a-net');nEl.textContent=fmt(Math.abs(net));nEl.style.color=net>=0?'var(--con)':'var(--exp)';
+  document.getElementById('a-units').textContent=totUnits.toLocaleString();
+  const pMap={};done.forEach(o=>o.items.filter(i=>!i.type).forEach(i=>{if(!pMap[i.name])pMap[i.name]={units:0,revenue:0};pMap[i.name].units+=i.qty;pMap[i.name].revenue+=i.price*i.qty;}));
+  document.getElementById('top-products').innerHTML=Object.entries(pMap).sort((a,b)=>b[1].revenue-a[1].revenue).slice(0,8).map(([name,d],i)=>`<tr><td style="color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px">${i+1}</td><td><strong>${name}</strong></td><td>${d.units}</td><td><strong>${fmt(d.revenue)}</strong></td></tr>`).join('')||'<tr><td colspan="4"><div class="empty"><p>No data.</p></div></td></tr>';
+  const months={};const now=new Date();
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const k=d.toLocaleString('en',{month:'short',year:'2-digit'});months[k]={rev:0,costs:0};}
+  done.forEach(o=>{const k=new Date(o.date).toLocaleString('en',{month:'short',year:'2-digit'});if(months[k])months[k].rev+=o.total;});
+  expenses.forEach(e=>{const k=new Date(e.date).toLocaleString('en',{month:'short',year:'2-digit'});if(months[k])months[k].costs+=e.amount;});
+  conPurchases.forEach(p=>{const k=new Date(p.date).toLocaleString('en',{month:'short',year:'2-digit'});if(months[k])months[k].costs+=p.cost;});
+  repayments.forEach(r=>{const k=new Date(r.date).toLocaleString('en',{month:'short',year:'2-digit'});if(months[k])months[k].costs+=r.amount;});
+  const maxV=Math.max(...Object.values(months).map(m=>Math.max(m.rev,m.costs)),1);
+  document.getElementById('rev-vs-exp').innerHTML=`<div style="display:flex;align-items:flex-end;gap:3px;height:85px">${Object.entries(months).map(([k,m])=>{const rp=Math.max(Math.round(m.rev/maxV*100),m.rev>0?4:2);const ep=Math.max(Math.round(m.costs/maxV*100),m.costs>0?4:2);return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end"><div style="width:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center;height:75px"><div style="flex:1;height:${rp}%;background:var(--gold);border-radius:2px 2px 0 0" title="Rev: ${fmt(m.rev)}"></div><div style="flex:1;height:${ep}%;background:var(--exp);border-radius:2px 2px 0 0" title="Costs: ${fmt(m.costs)}"></div></div><div style="font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--muted)">${k}</div></div>`;}).join('')}</div><div style="display:flex;gap:11px;margin-top:8px;justify-content:center"><div style="display:flex;align-items:center;gap:4px;font-size:11px"><div style="width:8px;height:8px;background:var(--gold);border-radius:2px"></div>Revenue</div><div style="display:flex;align-items:center;gap:4px;font-size:11px"><div style="width:8px;height:8px;background:var(--exp);border-radius:2px"></div>All Costs (incl. loan repayments)</div></div>`;
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+updateBadge();renderDashboard();
+if(!products.length){
+  products=[
+    {id:'TJ01',name:'Team Jersey — Replica',sku:'TJ-REP-001',category:'Jerseys & Kits',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:12000,cost:7000,stock:49,reorder:15},
+    {id:'TJ02',name:'Team Jersey — Fans Copy',sku:'TJ-FAN-002',category:'Jerseys & Kits',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:15000,cost:8500,stock:103,reorder:20},
+    {id:'TJ03',name:'Team Jersey — Players & Fans',sku:'TJ-PNF-003',category:'Jerseys & Kits',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:35000,cost:20000,stock:56,reorder:15},
+    {id:'UC01',name:'Uganda Cranes — Fans Copy',sku:'UC-FAN-001',category:'Jerseys & Kits',brand:'ATVB',color:'Yellow/Black',sizes:['S','M','L','XL','XXL'],price:13000,cost:7500,stock:64,reorder:15},
+    {id:'UC02',name:'Uganda Cranes — Players',sku:'UC-PLY-002',category:'Jerseys & Kits',brand:'ATVB',color:'Yellow/Black',sizes:['S','M','L','XL','XXL'],price:45000,cost:28000,stock:7,reorder:5},
+    {id:'UC03',name:'Uganda Cranes — Customized',sku:'UC-CUS-003',category:'Jerseys & Kits',brand:'ATVB',color:'Custom',sizes:['Custom'],price:20000,cost:12000,stock:9,reorder:5},
+    {id:'UC04',name:'Uganda Cranes — Concept Kit',sku:'UC-CON-004',category:'Jerseys & Kits',brand:'ATVB',color:'Custom',sizes:['S','M','L','XL'],price:60000,cost:38000,stock:2,reorder:3},
+    {id:'KJ01',name:'Kids Jersey — Fans & Replica',sku:'KJ-FNR-001',category:'Jerseys & Kits',brand:'ATVB',color:'Various',sizes:['XS','S','M'],price:13000,cost:7000,stock:54,reorder:15},
+    {id:'BT01',name:'Boots — Fair Play',sku:'BT-FPL-001',category:'Footwear',brand:'Fair Play',color:'Various',sizes:['Custom'],price:35000,cost:20000,stock:1,reorder:5},
+    {id:'BT02',name:'Boots — Cleats',sku:'BT-CLT-002',category:'Footwear',brand:'Various',color:'Various',sizes:['Custom'],price:40000,cost:22000,stock:16,reorder:5},
+    {id:'BT03',name:'Kids Boots',sku:'BT-KDS-003',category:'Footwear',brand:'Various',color:'Various',sizes:['XS','S'],price:35000,cost:18000,stock:1,reorder:5},
+    {id:'TS01',name:'Plain T-Shirt — Color',sku:'TS-COL-001',category:'T-Shirts & Polos',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:15500,cost:8000,stock:18,reorder:10},
+    {id:'TS02',name:'Plain T-Shirt — Round Neck',sku:'TS-RND-002',category:'T-Shirts & Polos',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:15000,cost:7500,stock:33,reorder:10},
+    {id:'BA01',name:'Ball — Select',sku:'BA-SEL-001',category:'Accessories',brand:'Select',color:'Various',sizes:['One Size'],price:50000,cost:30000,stock:1,reorder:3},
+    {id:'RJ01',name:'Reflector Jacket',sku:'RJ-REF-001',category:'Hoodies & Jackets',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:3500,cost:1500,stock:32,reorder:10},
+    {id:'RJ02',name:'Press Jacket',sku:'RJ-PRS-002',category:'Hoodies & Jackets',brand:'ATVB',color:'Various',sizes:['S','M','L','XL'],price:28000,cost:15000,stock:2,reorder:3},
+    {id:'RJ03',name:'Training Bibs',sku:'RJ-BIB-003',category:'Accessories',brand:'ATVB',color:'Various',sizes:['One Size'],price:4000,cost:1800,stock:18,reorder:10},
+    {id:'OT05',name:'Shorts',sku:'OT-SHT-005',category:'Shorts & Bottoms',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:5000,cost:2500,stock:57,reorder:20},
+    {id:'OT08',name:'Capes',sku:'OT-CAP-008',category:'Accessories',brand:'ATVB',color:'Various',sizes:['One Size'],price:3500,cost:1500,stock:30,reorder:10},
+    {id:'OT09',name:'Water Bottles',sku:'OT-BTL-009',category:'Accessories',brand:'ATVB',color:'Various',sizes:['One Size'],price:15000,cost:7000,stock:5,reorder:5},
+    {id:'OT10',name:'Whistles',sku:'OT-WSL-010',category:'Accessories',brand:'ATVB',color:'Various',sizes:['One Size'],price:4000,cost:1500,stock:13,reorder:5},
+    {id:'LS01',name:'Last Season Jersey — Replica',sku:'LS-REP-001',category:'Jerseys & Kits',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:13000,cost:7000,stock:68,reorder:10},
+    {id:'LS02',name:'Last Season Jersey — Fans Copy',sku:'LS-FAN-002',category:'Jerseys & Kits',brand:'ATVB',color:'Various',sizes:['S','M','L','XL','XXL'],price:15000,cost:8500,stock:23,reorder:10},
+    {id:'WC01',name:'World Cup Jersey — Replica',sku:'WC-REP-001',category:'Jerseys & Kits',brand:'Various',color:'Various',sizes:['S','M','L','XL','XXL'],price:13000,cost:7500,stock:10,reorder:5},
+  ];
+  save();updateBadge();renderDashboard();
+  toast('System ready! ⚡ Admin PIN: 1234','🔐');
+}
+</script>
+</body>
+</html>
